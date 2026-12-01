@@ -1,0 +1,91 @@
+name: Refresh Dependabot NuGet lock files
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main, master, develop]
+
+# Pushing the regenerated lock files with GITHUB_TOKEN updates the pull request.
+# GitHub queues the resulting pull_request workflows for a maintainer to approve,
+# so this job does not restore in a loop.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: Regenerate lock files
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.event.pull_request.head.ref, 'dependabot/nuget/')
+    runs-on: windows-latest
+    steps:
+      - name: Checkout pull request head
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: true
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Portable projects select SDK 10 from portable/global.json.
+      - name: Setup portable .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Regenerate NuGet lock files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          # Dependabot restores on Linux. The WinUI app enables ReadyToRun while
+          # restoring, so NuGet appends the host RID. On Linux that adds a
+          # linux-x64 section and locked restore fails with NU1004: the project
+          # declares only win-x64 and win-arm64. windows-latest already uses a
+          # Windows host RID, which is one of those two, so the lock file keeps
+          # both declared sections and no others.
+          # Do not pass a global RuntimeIdentifier. It flows into the RID-agnostic
+          # library lock files and those then fail locked restore with NU1004.
+          dotnet restore smodr.slnx --force-evaluate
+          Push-Location portable
+          try {
+            dotnet restore Radio.Portable.slnx --force-evaluate
+          } finally {
+            Pop-Location
+          }
+          dotnet restore smodr.slnx --locked-mode
+          Push-Location portable
+          try {
+            dotnet restore Radio.Portable.slnx --locked-mode
+          } finally {
+            Pop-Location
+          }
+
+      - name: Refresh generated software notices
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ./scripts/Update-LicenseInventory.ps1
+
+      - name: Commit regenerated lock files
+        shell: pwsh
+        env:
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          git add -- ':(glob)**/packages.lock.json' smodr/Assets/SoftwareLicenses.txt smodr/Assets/SoftwareLicenseInventory.json
+          $changed = @(git diff --cached --name-only)
+          if ($changed.Count -eq 0) {
+            Write-Output 'Lock files and generated notices already match.'
+            exit 0
+          }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -s -m "Regenerate NuGet lock files for Dependabot" -m "Restore on windows-latest so the WinUI lock file keeps only win-x64 and win-arm64."
+          git push origin "HEAD:$env:PR_HEAD_REF"
