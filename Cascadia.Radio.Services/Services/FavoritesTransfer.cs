@@ -317,7 +317,7 @@ public static class FavoritesTransfer
                 .FirstOrDefault() ?? string.Empty);
         // iOS requires a non-empty id; a station without a directory id is identified by its stream.
         writer.WriteString("id", string.IsNullOrWhiteSpace(station.Id) ? station.StreamUrl : station.Id);
-        writer.WriteString("name", station.Name);
+        writer.WriteString("name", ExportName(station.Name ?? string.Empty));
         writer.WriteNumber("sortIndex", index);
         writer.WriteString("streamURL", station.StreamUrl);
         if (!string.IsNullOrWhiteSpace(tags))
@@ -328,27 +328,50 @@ public static class FavoritesTransfer
         writer.WriteEndObject();
     }
 
+    /// <summary>
+    ///     Directory names can contain tabs or line breaks and exceed <see cref="MaxNameLength" />, and the
+    ///     library saves them as received. Import rejects such a name, so export a bounded, single-line one.
+    /// </summary>
+    private static string ExportName(string value)
+    {
+        var name = string.Create(value.Length, value, static (characters, source) =>
+        {
+            for (var index = 0; index < source.Length; index++)
+            {
+                characters[index] = char.IsControl(source[index]) ? ' ' : source[index];
+            }
+        }).Trim();
+        if (name.Length <= MaxNameLength)
+        {
+            return name;
+        }
+
+        var length = char.IsHighSurrogate(name[MaxNameLength - 1]) ? MaxNameLength - 1 : MaxNameLength;
+        return name[..length].TrimEnd();
+    }
+
     private static bool TryReadFavorite(JsonElement entry, int offset, out RadioStation station, out long order)
     {
         station = null!;
         order = offset;
         if (entry.ValueKind != JsonValueKind.Object
-            || !TryReadString(entry, "id", MaxIdLength, out var id)
-            || !TryReadString(entry, "name", MaxNameLength, out var name)
-            || !TryReadString(entry, "streamURL", MaxUrlLength, out var stream)
-            || !TryReadString(entry, "genre", MaxTagsLength, out var genre)
-            || !TryReadString(entry, "tags", MaxTagsLength, out var tags)
-            || !TryReadString(entry, "artworkURL", MaxUrlLength, out var artwork)
-            || !TryReadString(entry, "countryCode", 8, out var country)
-            || !TryReadString(entry, "codec", MaxCodecLength, out var codec)
+            || !TryReadString(entry, "id", out var id)
+            || !TryReadString(entry, "name", out var name)
+            || !TryReadString(entry, "streamURL", out var stream)
+            || !TryReadString(entry, "genre", out var genre)
+            || !TryReadString(entry, "tags", out var tags)
+            || !TryReadString(entry, "artworkURL", out var artwork)
+            || !TryReadString(entry, "countryCode", out var country)
+            || !TryReadString(entry, "codec", out var codec)
             || !TryReadInteger(entry, "bitrate", out var bitrate)
             || !TryReadInteger(entry, "sortIndex", out var sortIndex))
         {
             return false;
         }
 
-        // A favorite must be nameable and playable without another directory lookup.
-        if (name.Length == 0 || !IsSafeWebUrl(stream))
+        // A favorite must be identifiable, nameable and playable without another directory lookup.
+        if (!Fits(id, MaxIdLength) || name.Length == 0 || !Fits(name, MaxNameLength)
+            || !Fits(stream, MaxUrlLength) || !IsSafeWebUrl(stream))
         {
             return false;
         }
@@ -360,19 +383,22 @@ public static class FavoritesTransfer
             Name = name,
             StreamUrl = stream,
             // Artwork and descriptive fields are cosmetic: an unusable value is dropped, not fatal.
-            ArtworkUrl = IsSafeWebUrl(artwork) ? artwork : string.Empty,
-            Tags = tags.Length != 0 ? tags : genre,
+            // Directory tags can outgrow the limit; the exported genre is their first tag.
+            ArtworkUrl = Fits(artwork, MaxUrlLength) && IsSafeWebUrl(artwork) ? artwork : string.Empty,
+            Tags = tags.Length != 0 && Fits(tags, MaxTagsLength) ? tags
+                : Fits(genre, MaxTagsLength) ? genre
+                : string.Empty,
             CountryCode = country.Length == 2 && country.All(char.IsAsciiLetter)
                 ? country.ToUpperInvariant()
                 : string.Empty,
-            Codec = codec,
+            Codec = Fits(codec, MaxCodecLength) ? codec : string.Empty,
             Bitrate = bitrate is > 0 and <= MaxBitrate ? (int)bitrate : 0
         };
         return true;
     }
 
-    /// <summary>Absent and null read as empty; any other non-string, overlong or control-bearing value fails.</summary>
-    private static bool TryReadString(JsonElement entry, string name, int maxLength, out string value)
+    /// <summary>Absent and null read as empty; any other non-string value fails. Strings are trimmed.</summary>
+    private static bool TryReadString(JsonElement entry, string name, out string value)
     {
         value = string.Empty;
         if (!entry.TryGetProperty(name, out var property) || property.ValueKind == JsonValueKind.Null)
@@ -385,14 +411,13 @@ public static class FavoritesTransfer
             return false;
         }
 
-        var text = property.GetString()!.Trim();
-        if (text.Length > maxLength || text.Any(char.IsControl))
-        {
-            return false;
-        }
-
-        value = text;
+        value = property.GetString()!.Trim();
         return true;
+    }
+
+    private static bool Fits(string value, int maxLength)
+    {
+        return value.Length <= maxLength && !value.Any(char.IsControl);
     }
 
     private static bool TryReadInteger(JsonElement entry, string name, out long? value)

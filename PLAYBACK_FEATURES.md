@@ -34,7 +34,7 @@ The provider uses the upstream iOS legacy top/search/genre endpoint shapes over 
 
 ## Damaged metadata
 
-Valid UTF-8/Latin-1 ICY names and declared ID3 text encodings retain Unicode. A damaged ICY song cue clears the last accepted song and restores station-level UI/system metadata/artwork; repeated damaged cues invalidate once until a valid song arrives. Empty, advertising, and unsupported cues do not trigger that invalidation. Malformed recognized HLS title/artist text also clears the current song. Diagnostics record category/type/HResult only, never station URLs, artist/title text, or raw bytes. Previously saved listening history is not rewritten or guessed.
+Valid UTF-8/Windows-1252 ICY names and declared ID3 text encodings retain Unicode. A damaged ICY song cue clears the last accepted song and restores station-level UI/system metadata/artwork; repeated damaged cues invalidate once until a valid song arrives. Empty, advertising, and unsupported cues do not trigger that invalidation. Malformed recognized HLS title/artist text also clears the current song. Diagnostics record category/type/HResult only, never station URLs, artist/title text, or raw bytes. Previously saved listening history is not rewritten or guessed.
 
 ## Native validation checklist
 

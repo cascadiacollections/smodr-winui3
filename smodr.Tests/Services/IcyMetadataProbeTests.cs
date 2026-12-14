@@ -75,6 +75,53 @@ public sealed class IcyMetadataProbeTests
         Assert.AreEqual(metadata, result.RawMetadata);
     }
 
+    [TestMethod]
+    public async Task WindowsBroadcasterPunctuationIsNotTreatedAsDamage()
+    {
+        // Windows-1252 bytes 0x92 (’) and 0x96 (–). Latin-1 maps them to U+0092 and U+0096, which are
+        // C1 control characters, so the cue used to be rejected as damaged. Latin1.GetBytes writes them back.
+        var body = new List<byte>();
+        AddBlock(body, "StreamTitle='Guns N\u0092 Roses - Sweet Child o\u0092 Mine \u0096 Live';", Encoding.Latin1);
+        using var handler = new StubHandler(_ =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([.. body]) };
+            response.Headers.TryAddWithoutValidation("icy-metaint", "4");
+            return response;
+        });
+        using var client = new HttpClient(handler);
+
+        var result = await new IcyMetadataProbe(client).ProbeAsync(new Uri("https://example.com/live"));
+
+        Assert.AreEqual("StreamTitle='Guns N’ Roses - Sweet Child o’ Mine – Live';", result.RawMetadata);
+        var track = IcyTrackParser.Parse(result.RawMetadata, "Rock Radio");
+        Assert.IsNotNull(track);
+        Assert.AreEqual("Guns N’ Roses", track.Artist);
+        Assert.AreEqual("Sweet Child o’ Mine – Live", track.Title);
+    }
+
+    [TestMethod]
+    public async Task StreamEndingInsideMetadataBlockKeepsEarlierDamagedCue()
+    {
+        const string damaged = "StreamTitle='H\uFFFDsker D\uFFFD - Ice Cold Ice';";
+        var body = new List<byte>();
+        AddBlock(body, damaged);
+        body.AddRange(new byte[4]);
+        body.Add(2);
+        body.AddRange(Encoding.UTF8.GetBytes("StreamTitle='"));
+        using var handler = new StubHandler(_ =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([.. body]) };
+            response.Headers.TryAddWithoutValidation("icy-metaint", "4");
+            return response;
+        });
+        using var client = new HttpClient(handler);
+
+        var result = await new IcyMetadataProbe(client).ProbeAsync(new Uri("https://example.com/live"));
+
+        Assert.IsTrue(result.IsSupported);
+        Assert.AreEqual(damaged, result.RawMetadata);
+    }
+
     private static void AddBlock(List<byte> body, string? metadata, Encoding? encoding = null)
     {
         body.AddRange(new byte[4]);

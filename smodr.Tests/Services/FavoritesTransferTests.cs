@@ -241,6 +241,39 @@ public sealed class FavoritesTransferTests
     }
 
     [TestMethod]
+    public void DirectoryStationsSurviveExportAndImport()
+    {
+        // Shapes from the Radio Browser directory, saved as received: a tab or line breaks in the
+        // name, a 399-character name, an 891-character tag list and a 7,795-character favicon URL.
+        var longTags = string.Join(',', Enumerable.Range(0, 120).Select(index => $"tag{index}"));
+        RadioStation[] stations =
+        [
+            new() { Id = FirstUuid, Name = "87.8\tMix FM", StreamUrl = "https://stream.example/mix" },
+            new()
+            {
+                Id = SecondUuid, Name = "Independent Classics\nIndependent Classics\n",
+                StreamUrl = "https://stream.example/classics"
+            },
+            new() { Id = "c", Name = new string('n', 399), StreamUrl = "https://stream.example/long-name" },
+            new()
+            {
+                Id = "d", Name = "Tagged", StreamUrl = "https://stream.example/tagged", Tags = longTags,
+                ArtworkUrl = "https://art.example/" + new string('a', 7_795)
+            }
+        ];
+
+        var preview = Preview(FavoritesTransfer.Export(stations), []);
+
+        Assert.AreEqual(0, preview.InvalidCount);
+        Assert.HasCount(4, preview.StationsToAdd);
+        Assert.AreEqual("87.8 Mix FM", preview.StationsToAdd[0].Name);
+        Assert.AreEqual("Independent Classics Independent Classics", preview.StationsToAdd[1].Name);
+        Assert.AreEqual(new string('n', 200), preview.StationsToAdd[2].Name);
+        Assert.AreEqual("tag0", preview.StationsToAdd[3].Tags, "Overlong tags fall back to the exported genre.");
+        Assert.AreEqual(string.Empty, preview.StationsToAdd[3].ArtworkUrl);
+    }
+
+    [TestMethod]
     public void UnusableCosmeticFieldsAreDroppedNotFatal()
     {
         var preview = Preview(Backup("""
