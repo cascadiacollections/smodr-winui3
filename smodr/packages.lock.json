@@ -10,12 +10,13 @@
       },
       "CommunityToolkit.WinUI.Controls.SettingsControls": {
         "type": "Direct",
-        "requested": "[8.2.251219, )",
-        "resolved": "8.2.251219",
-        "contentHash": "BAuRi34AOBCYXK/obT9Fwzt9KtxhPrO67yNINXF6+Dit4sAiwtVgehN9y/dJHco96/zZiTX3yF85mBjRyw6AXQ==",
+        "requested": "[8.3.261203, )",
+        "resolved": "8.3.261203",
+        "contentHash": "c89MfBvBRw3mxjyYMADME4ksnoDWZjOx0lkXuPIlDzOKFTBVweqYvXFN3QnVhh5n1jLxT8Y6GGb1gUzL3OSzTQ==",
         "dependencies": {
-          "CommunityToolkit.WinUI.Triggers": "8.2.251219",
-          "Microsoft.WindowsAppSDK": "1.6.250108002"
+          "CommunityToolkit.WinUI.Triggers": "8.3.261203",
+          "Uno.Fonts.Fluent": "2.4.5",
+          "Uno.WinUI": "5.5.87"
         }
       },
       "Microsoft.Extensions.DependencyInjection": {
@@ -47,9 +48,9 @@
       },
       "Microsoft.Windows.SDK.BuildTools": {
         "type": "Direct",
-        "requested": "[10.0.28000.2957, )",
-        "resolved": "10.0.28000.2957",
-        "contentHash": "nTsRheC9AO+if3BykWkRJ4QXkIMfkqufnBFPIcSEOj7rnX60fqiGrORnxzVFnIXJvsMIjlDOvs/K5EzMLA2RKQ=="
+        "requested": "[10.0.28000.3231, )",
+        "resolved": "10.0.28000.3231",
+        "contentHash": "Dhd/fRMkLrnTMae2lcFbcjjoxv71vNTmNVjQSdxQp4H2rwXnRz7jpSDsY1v3aCRW5BxrtvI3Uz9puWJ3jfvNdw=="
       },
       "Microsoft.WindowsAppSDK": {
         "type": "Direct",
@@ -76,29 +77,32 @@
       },
       "CommunityToolkit.WinUI.Extensions": {
         "type": "Transitive",
-        "resolved": "8.2.251219",
-        "contentHash": "7ydxHF7jRl889qymGihhng4Yy5hFCxTxw+iKFM4XBo27bBAJxzr45Iu7GIZrydY5lhEgsG+xE4ZCA6HccNFxNA==",
+        "resolved": "8.3.261203",
+        "contentHash": "9Xtn0h72vvSYv1dZrAxPkiWLKci3gEaZJirZv9MvWW882FbhS0BbXk7H9tEfmoZZda+lGILUV55qaGiak/g00g==",
         "dependencies": {
           "CommunityToolkit.Common": "8.2.1",
-          "Microsoft.WindowsAppSDK": "1.6.250108002"
+          "Uno.Fonts.Fluent": "2.4.5",
+          "Uno.WinUI": "5.5.87"
         }
       },
       "CommunityToolkit.WinUI.Helpers": {
         "type": "Transitive",
-        "resolved": "8.2.251219",
-        "contentHash": "Ksyd6yoItNnZSae3901n04pwM81h34kHPrR+pGYd5OxBAR7NVksFJBi1r2xcJV1Rg/bg+40blHJsZk85KgF/cw==",
+        "resolved": "8.3.261203",
+        "contentHash": "VAhLAKlh1VUNR85XT+3Rc1mUuslc67VNkkp5pZnHkIbXSFIjMxW1YKfPdl4GvXw6p9H5wbsd3pVsMT0ZyQa2VA==",
         "dependencies": {
-          "CommunityToolkit.WinUI.Extensions": "8.2.251219",
-          "Microsoft.WindowsAppSDK": "1.6.250108002"
+          "CommunityToolkit.WinUI.Extensions": "8.3.261203",
+          "Uno.Fonts.Fluent": "2.4.5",
+          "Uno.WinUI": "5.5.87"
         }
       },
       "CommunityToolkit.WinUI.Triggers": {
         "type": "Transitive",
-        "resolved": "8.2.251219",
-        "contentHash": "E1D5jZ93hI2VkDJjHFvVPdwWBYG7gubx/zw9mS3aOL60rhroGuy9Jq/WqzL+VNaKFzsXZ4CZ0ivjOP7/SLGxIg==",
+        "resolved": "8.3.261203",
+        "contentHash": "osjNd8kTy+HLTVEmGLS/bLVVI7rijtZA+ML53VlVEkiQ0c3unMlWu6iKMUq5MY8ZSnd3UXKaoQGWC5xviiYnJw==",
         "dependencies": {
-          "CommunityToolkit.WinUI.Helpers": "8.2.251219",
-          "Microsoft.WindowsAppSDK": "1.6.250108002"
+          "CommunityToolkit.WinUI.Helpers": "8.3.261203",
+          "Uno.Fonts.Fluent": "2.4.5",
+          "Uno.WinUI": "5.5.87"
         }
       },
       "Microsoft.Extensions.AmbientMetadata.Application": {
@@ -375,6 +379,31 @@
         "resolved": "8.0.0",
         "contentHash": "7mu9v0QDv66ar3DpGSZHg9NuNcxDaaAcnMULuZlaTpP9+hwXhrxNGsF5GmLkSHxFdb5bBc1TzeujsRgTrPWi+Q=="
       },
+      "Uno.Diagnostics.Eventing": {
+        "type": "Transitive",
+        "resolved": "2.0.1",
+        "contentHash": "Hd03em+Bga+w+ljCtiyc+713PQDtCB0Qkw3sBggvXXdDB2URwEc3N4TnM3vFeXpmHHZGM7dN7D8qxfiGoEEHzw=="
+      },
+      "Uno.Fonts.Fluent": {
+        "type": "Transitive",
+        "resolved": "2.4.5",
+        "contentHash": "CdwmtiYM59EXtjSZEnLEd08OZHe8cgI2bd6cHF+ugVXaD4EbXKGGIM5KtmdSrP54OBXPHe3tQ4H1uFmiTKYtTg=="
+      },
+      "Uno.Foundation.Logging": {
+        "type": "Transitive",
+        "resolved": "5.5.87",
+        "contentHash": "X3QTUQB+4jFXRspyJEvDM1gXGnMtkWmkCZSXx6oNvMlF1S9fYTSYOCn9zAz9/cSXUVKT9R/mvoingZX+QN2opA=="
+      },
+      "Uno.WinUI": {
+        "type": "Transitive",
+        "resolved": "5.5.87",
+        "contentHash": "wCoeCY/+sZzhnZeAnroXlyu4BQeHJlaF6QVLwTsw6oI1oyPgmZ9MmejH5nsewy3oBOWJsilh/ufQjtngW091UA==",
+        "dependencies": {
+          "Uno.Diagnostics.Eventing": "2.0.1",
+          "Uno.Fonts.Fluent": "2.4.5",
+          "Uno.Foundation.Logging": "5.5.87"
+        }
+      },
       "cascadia.radio": {
         "type": "Project"
       },
@@ -399,6 +428,30 @@
         "dependencies": {
           "Cascadia.Radio.Services": "[0.1.0, )",
           "Cascadia.RadioBrowser": "[0.1.0, )"
+        }
+      }
+    },
+    "net11.0-windows10.0.22621/linux-x64": {
+      "Microsoft.Web.WebView2": {
+        "type": "Transitive",
+        "resolved": "1.0.3719.77",
+        "contentHash": "t+ucyKw5NTwMjsUrDF6R9Lk40lpcKQD1/HgyGFxl49tdA4h9dKlsj6FYGEmDRpFNfnTpENuTypMcdbrlkqBdDA=="
+      },
+      "Microsoft.Windows.AI.MachineLearning": {
+        "type": "Transitive",
+        "resolved": "2.5.96",
+        "contentHash": "nEigqZy0jJu0G0qTcqjOXJ1LtooPJvHt+w3NxrSInAmIYHiMqtUX9oRIVBllqZWR2omOYrwYRfMmvaYpgP3U0A==",
+        "dependencies": {
+          "System.Numerics.Tensors": "9.0.0"
+        }
+      },
+      "Microsoft.WindowsAppSDK.Foundation": {
+        "type": "Transitive",
+        "resolved": "2.7.0",
+        "contentHash": "20RAdyrhDL5i5T1kHaIWzDf8oDQ8SiKSCuAVje0Y4zFKLO/OSlxoTl2omjl43CEvEbRm7A+T6CxxfjUtj6rTjA==",
+        "dependencies": {
+          "Microsoft.WindowsAppSDK.Base": "[2.7.0, 3.0.0)",
+          "Microsoft.WindowsAppSDK.InteractiveExperiences": "[2.7.0, 3.0.0)"
         }
       }
     },
