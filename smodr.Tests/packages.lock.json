@@ -476,7 +476,7 @@
           "Microsoft.Extensions.DependencyInjection": "[11.0.0, )",
           "Microsoft.Extensions.Http": "[11.0.0, )",
           "Microsoft.Extensions.Http.Resilience": "[11.0.1, )",
-          "Microsoft.Windows.SDK.BuildTools": "[10.0.28000.2957, )",
+          "Microsoft.Windows.SDK.BuildTools": "[10.0.28000.3231, )",
           "Microsoft.WindowsAppSDK": "[2.7.0, )",
           "smodr.RadioCore": "[1.0.0, )"
         }
@@ -533,9 +533,9 @@
       },
       "Microsoft.Windows.SDK.BuildTools": {
         "type": "CentralTransitive",
-        "requested": "[10.0.28000.2957, )",
-        "resolved": "10.0.28000.2957",
-        "contentHash": "nTsRheC9AO+if3BykWkRJ4QXkIMfkqufnBFPIcSEOj7rnX60fqiGrORnxzVFnIXJvsMIjlDOvs/K5EzMLA2RKQ=="
+        "requested": "[10.0.28000.3231, )",
+        "resolved": "10.0.28000.3231",
+        "contentHash": "Dhd/fRMkLrnTMae2lcFbcjjoxv71vNTmNVjQSdxQp4H2rwXnRz7jpSDsY1v3aCRW5BxrtvI3Uz9puWJ3jfvNdw=="
       },
       "Microsoft.WindowsAppSDK": {
         "type": "CentralTransitive",

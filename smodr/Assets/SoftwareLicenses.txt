@@ -246,11 +246,11 @@ https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools.MSIX/1.7.2512211
 Notice: NOTICE.txt -> SHA256 a0865b04bfc0e08d9ec8e53aaabddb01fa781c04b8f8d0e8bfdbf66d2d2e69db
 Notice: sdk_license.txt -> SHA256 ee21bcfdd62f376d1baa63cb6659a5163f74010127a10debe681b7dd30641ece
 
-Microsoft.Windows.SDK.BuildTools 10.0.28000.2957 [build-only]
+Microsoft.Windows.SDK.BuildTools 10.0.28000.3231 [build-only]
 Declared license (legacy-url): https://aka.ms/WinSDKLicenseURL
 Authors: Microsoft
 © Microsoft Corporation. All rights reserved.
-https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools/10.0.28000.2957
+https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools/10.0.28000.3231
 No bundled license/notice text found; review the declared license before redistribution.
 
 Microsoft.WindowsAppSDK.AI 2.7.0

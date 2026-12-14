@@ -551,17 +551,17 @@
     },
     {
       "Id": "Microsoft.Windows.SDK.BuildTools",
-      "Version": "10.0.28000.2957",
-      "ContentHash": "nTsRheC9AO+if3BykWkRJ4QXkIMfkqufnBFPIcSEOj7rnX60fqiGrORnxzVFnIXJvsMIjlDOvs/K5EzMLA2RKQ==",
+      "Version": "10.0.28000.3231",
+      "ContentHash": "Dhd/fRMkLrnTMae2lcFbcjjoxv71vNTmNVjQSdxQp4H2rwXnRz7jpSDsY1v3aCRW5BxrtvI3Uz9puWJ3jfvNdw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": true,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "legacy-url",
       "License": "https://aka.ms/WinSDKLicenseURL",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools/10.0.28000.2957",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools/10.0.28000.3231",
       "NoticeFiles": [],
-      "MetadataSha256": "bd8b895d955cc1b3ad2a1aec04f80eb3b6f790b555aa39038a7338883cb10022"
+      "MetadataSha256": "dc2ea97e2cd99acd85a428531c045e1740c64c239409d59da9be0eb319653b3d"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.AI",
