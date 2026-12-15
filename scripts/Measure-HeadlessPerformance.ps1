@@ -21,7 +21,7 @@ try {
         & $dotnetExecutable build smodr.HeadlessPerf/smodr.HeadlessPerf.csproj -c Release --no-restore "-p:Platform=$Platform" -warnaserror
         if ($LASTEXITCODE -ne 0) { throw "Performance harness build failed: $LASTEXITCODE" }
     }
-    $assembly = Join-Path $repository "smodr.HeadlessPerf/bin/$Platform/Release/net11.0-windows10.0.22621.0/smodr.HeadlessPerf.dll"
+    $assembly = Join-Path $repository "smodr.HeadlessPerf/bin/$Platform/Release/net11.0-windows10.0.26100.0/smodr.HeadlessPerf.dll"
     $summaries = @()
     foreach ($run in 1..$Runs) {
         $startInfo = [Diagnostics.ProcessStartInfo]::new($dotnetExecutable)

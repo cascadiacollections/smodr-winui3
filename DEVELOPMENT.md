@@ -46,7 +46,7 @@ controls tasks. On Windows ARM64, use an x64 SDK/runtime for x64 test execution.
 
 VS Code has ARM64 and x64 restore, build, and test tasks in `.vscode/tasks.json`.
 The ARM64 build is the default build task. The launch configurations point at
-the actual `net11.0-windows10.0.22621.0` Debug outputs. Because Shoutkit is
+the actual `net11.0-windows10.0.26100.0` Debug outputs. Because Shoutkit is
 single-instance, choose **Attach to running Shoutkit** if it is already open;
 launching a second process only activates the first window. These are Windows
 debug configurations, not container launch configurations.
