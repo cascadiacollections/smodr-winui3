@@ -29,6 +29,7 @@ public sealed class IcyTrackMonitor(
     private bool _disposed;
     private long _generation;
     private RadioStation? _station;
+    private Uri? _uri;
 
     public void Dispose()
     {
@@ -56,9 +57,19 @@ public sealed class IcyTrackMonitor(
 
     public void Start(RadioStation station)
     {
+        Start(station, null);
+    }
+
+    /// <summary>
+    ///     Reads <paramref name="stream" />'s ICY metadata for <paramref name="station" />: the entry of the station's
+    ///     playlist that is playing, or the station's own URL when null.
+    /// </summary>
+    public void Start(RadioStation station, Uri? stream)
+    {
         ArgumentNullException.ThrowIfNull(station);
-        if (!Uri.TryCreate(station.StreamUrl, UriKind.Absolute, out var uri)
-            || uri.Scheme is not ("http" or "https"))
+        var uri = stream;
+        if ((uri is null && !Uri.TryCreate(station.StreamUrl, UriKind.Absolute, out uri))
+            || uri is not { IsAbsoluteUri: true, Scheme: "http" or "https" })
         {
             return;
         }
@@ -76,7 +87,7 @@ public sealed class IcyTrackMonitor(
         lock (_gate)
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
-            if (_cancellation is not null && ReferenceEquals(_station, station))
+            if (_cancellation is not null && ReferenceEquals(_station, station) && uri == _uri)
             {
                 return;
             }
@@ -85,6 +96,7 @@ public sealed class IcyTrackMonitor(
             current = new CancellationTokenSource();
             _cancellation = current;
             _station = station;
+            _uri = uri;
             generation = ++_generation;
             // Even already-canceled work must enter PollAsync's finally to release its owner CTS.
             _ = _background.RunAsync(_ =>

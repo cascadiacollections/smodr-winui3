@@ -22,6 +22,7 @@
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
     <None Update="Fixtures\Persistence\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\Playlists\*.pls;Fixtures\Playlists\*.m3u;Fixtures\Playlists\*.m3u8;Fixtures\Playlists\*.xspf;Fixtures\Playlists\*.asx" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\smodr\MainWindow.xaml" Link="MainWindow.xaml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\smodr\MainWindow.xaml.cs" Link="MainWindow.xaml.cs" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\smodr\SoftwareLicensesView.xaml" Link="SoftwareLicensesView.xaml" CopyToOutputDirectory="PreserveNewest" />

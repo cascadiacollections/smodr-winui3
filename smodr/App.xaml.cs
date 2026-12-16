@@ -42,6 +42,16 @@ public partial class App : Application
             new RadioAppearancePreferences(Path.Combine(StorageDirectory, "appearance-settings.json")));
         services.AddSingleton<RadioStreamPrewarmer>();
         services.AddSingleton<RadioJumpList>();
+        // Playlist station URLs are read when they play: at most five redirects, no cookies, and the
+        // resolver's own 10 s deadline for every request together.
+        services.AddHttpClient("playlists", client => client.Timeout = Timeout.InfiniteTimeSpan)
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+            {
+                AllowAutoRedirect = true, MaxAutomaticRedirections = 5, UseCookies = false
+            });
+        services.AddSingleton(provider => new PlaylistResolver(new HttpPlaylistSource(
+            provider.GetRequiredService<IHttpClientFactory>().CreateClient("playlists"),
+            $"ShoutkitWindows/{typeof(App).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}")));
         services.AddSingleton<IRadioPlayer, AudioService>();
         services.AddSingleton<ITrackHistoryService>(new TrackHistoryService(
             Path.Combine(StorageDirectory, "track-history.json")));

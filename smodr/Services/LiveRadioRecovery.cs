@@ -4,12 +4,20 @@ namespace smodr.Services;
 ///     Bounds a live stream's buffering and reconnect attempts. It never touches the
 ///     media engine; callbacks are dispatched by the owner to the player's thread.
 /// </summary>
+/// <remarks>
+///     A station that resolved to several streams (a playlist's entries) falls over to the
+///     next entry before anything has played, without spending the reconnect budget. After the
+///     last entry the list rewinds and the failure spends one reconnect, which walks the list
+///     again; once an entry has played, drops reconnect to that entry only. The same rule as
+///     shoutkit-android#383 and shoutkit#327.
+/// </remarks>
 internal sealed class LiveRadioRecovery : IDisposable
 {
     private readonly Action<long>? _beforeRetry;
     private readonly TimeProvider _clock;
     private readonly RuntimeDiagnosticCounters _diagnostics;
     private readonly Action<long> _exhausted;
+    private readonly TimeSpan _failOverDelay;
     private readonly Lock _gate = new();
     private readonly int _maxRetries;
     private readonly Action<long> _restart;
@@ -18,8 +26,10 @@ internal sealed class LiveRadioRecovery : IDisposable
     private readonly TimeSpan _stablePlaybackWindow;
     private readonly TimeSpan _stallTimeout;
     private int _attempts;
+    private StreamCandidates? _candidates;
     private bool _disposed;
     private long _epoch;
+    private bool _played;
     private bool _playing;
     private long _playingAt;
     private bool _reconnecting;
@@ -37,7 +47,7 @@ internal sealed class LiveRadioRecovery : IDisposable
         TimeSpan? retryBaseDelay = null,
         int maxRetries = 3,
         Action<long>? beforeRetry = null, RuntimeDiagnosticCounters? diagnostics = null,
-        TimeSpan? stablePlaybackWindow = null)
+        TimeSpan? stablePlaybackWindow = null, TimeSpan? failOverDelay = null)
     {
         ArgumentNullException.ThrowIfNull(restart);
         ArgumentNullException.ThrowIfNull(exhausted);
@@ -52,9 +62,12 @@ internal sealed class LiveRadioRecovery : IDisposable
         _resumeTimeout = resumeTimeout ?? TimeSpan.FromSeconds(2);
         _retryBaseDelay = retryBaseDelay ?? TimeSpan.FromSeconds(2);
         _stablePlaybackWindow = stablePlaybackWindow ?? TimeSpan.FromSeconds(30);
+        // Long enough that the failed stream is retired on the player's thread first.
+        _failOverDelay = failOverDelay ?? TimeSpan.FromMilliseconds(250);
         ValidateDelay(_stallTimeout, nameof(stallTimeout));
         ValidateDelay(_resumeTimeout, nameof(resumeTimeout));
         ValidateDelay(_stablePlaybackWindow, nameof(stablePlaybackWindow));
+        ValidateDelay(_failOverDelay, nameof(failOverDelay));
         ValidateDelay(_retryBaseDelay, nameof(retryBaseDelay), 1L << Math.Max(0, maxRetries - 1));
         _maxRetries = maxRetries;
     }
@@ -78,6 +91,42 @@ internal sealed class LiveRadioRecovery : IDisposable
             lock (_gate)
             {
                 return !_disposed && _requested && _reconnecting;
+            }
+        }
+    }
+
+    /// <summary>The stream the player should be given: the current candidate, or null for the station's own URL.</summary>
+    public Uri? CurrentStream
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _candidates?.Current;
+            }
+        }
+    }
+
+    /// <summary>Where <see cref="CurrentStream" /> is among the candidates.</summary>
+    public int CurrentStreamIndex
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _candidates?.Index ?? 0;
+            }
+        }
+    }
+
+    /// <summary>Whether anything has played since <see cref="Begin" />.</summary>
+    public bool HasPlayed
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _played;
             }
         }
     }
@@ -114,22 +163,70 @@ internal sealed class LiveRadioRecovery : IDisposable
         }
     }
 
-    public void Begin()
+    /// <summary>
+    ///     Starts a new request with a fresh budget, trying <paramref name="candidates" /> in order (or the
+    ///     station's own URL when null). Returns the request's epoch.
+    /// </summary>
+    public long Begin(StreamCandidates? candidates = null)
     {
         lock (_gate)
         {
             if (_disposed)
             {
-                return;
+                return _epoch;
             }
 
             _epoch++;
             _requested = true;
             _attempts = 0;
             _playing = false;
+            _played = false;
+            _candidates = candidates;
             _waitingForRetry = false;
             _reconnecting = false;
             ArmLocked(TimerKind.Stall, _stallTimeout);
+            return _epoch;
+        }
+    }
+
+    /// <summary>
+    ///     The streams a playlist read while <paramref name="epoch" /> was current resolved to. Returns false, and
+    ///     changes nothing, when that request is no longer current.
+    /// </summary>
+    public bool UseCandidates(long epoch, StreamCandidates candidates)
+    {
+        ArgumentNullException.ThrowIfNull(candidates);
+        lock (_gate)
+        {
+            if (_disposed || !_requested || _epoch != epoch || _waitingForRetry)
+            {
+                return false;
+            }
+
+            _candidates = candidates;
+            return true;
+        }
+    }
+
+    /// <summary>
+    ///     A stream with no playlist name failed before anything played and is being read as a playlist: shows as
+    ///     reconnecting, with a fresh stall deadline. Returns the check's epoch, or null when nothing is requested.
+    ///     Its outcome goes to <see cref="UseCandidates" /> and a restart, or to <see cref="Fail" />.
+    /// </summary>
+    public long? BeginPlaylistCheck()
+    {
+        lock (_gate)
+        {
+            if (_disposed || !_requested || _waitingForRetry || _played)
+            {
+                return null;
+            }
+
+            _epoch++;
+            _playing = false;
+            _reconnecting = true;
+            ArmLocked(TimerKind.Stall, _stallTimeout);
+            return _epoch;
         }
     }
 
@@ -168,6 +265,8 @@ internal sealed class LiveRadioRecovery : IDisposable
             }
 
             _playing = true;
+            _played = true;
+            _candidates?.MarkPlayed();
             _reconnecting = false;
             CancelTimerLocked();
         }
@@ -213,6 +312,14 @@ internal sealed class LiveRadioRecovery : IDisposable
         CreditStablePlaybackLocked();
         _playing = false;
         CancelTimerLocked();
+        // Before anything has played, the next entry is tried without spending the budget.
+        if (_candidates?.Next() is not null)
+        {
+            _diagnostics.Increment(RuntimeCounter.StreamFallOver);
+            _waitingForRetry = true;
+            return new FailureDecision(null, _epoch, _failOverDelay);
+        }
+
         if (_attempts >= _maxRetries)
         {
             _requested = false;

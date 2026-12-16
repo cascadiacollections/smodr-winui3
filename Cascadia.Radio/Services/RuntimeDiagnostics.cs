@@ -30,7 +30,8 @@ public enum RuntimeCounter
     AlbumMiss,
     AlbumResponseRejected,
     AlbumTransportCanceled,
-    AlbumTransportFailed
+    AlbumTransportFailed,
+    StreamFallOver
 }
 
 /// <summary>Constant-size process counters; hot paths do no IO and allocate no labels.</summary>

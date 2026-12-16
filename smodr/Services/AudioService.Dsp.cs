@@ -129,7 +129,7 @@ public partial class AudioService
             _recovery.Playing();
             if (CurrentStation is { } station)
             {
-                _trackMonitor.Start(station);
+                OnStreamPlaying(station);
             }
 
             _dspProgress.Reset(_dsp?.Position ?? TimeSpan.Zero);

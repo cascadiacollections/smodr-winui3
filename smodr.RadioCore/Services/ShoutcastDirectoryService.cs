@@ -56,22 +56,11 @@ public sealed class ShoutcastDirectoryService(HttpClient client, string apiKey)
 
         var playlist = await ReadAsync(new Uri(_tuneIn, "?id=" + id), 32 * 1024, cancellationToken)
             .ConfigureAwait(false);
-        foreach (var line in playlist.Split('\n'))
+        // The shared PLS reader and entry rules, plus no loopback. Tune-in lists one stream per
+        // station, so the first playable entry is the station's stream, as on iOS.
+        foreach (var raw in PlaylistParsers.ParsePls(playlist))
         {
-            var entry = line.Trim();
-            if (!entry.StartsWith("File", StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            var equals = entry.IndexOf('=', StringComparison.Ordinal);
-            if (equals <= 4 || !entry.AsSpan(4, equals - 4).ToString().All(char.IsAsciiDigit))
-            {
-                continue;
-            }
-
-            if (!Uri.TryCreate(entry[(equals + 1)..].Trim(), UriKind.Absolute, out var stream)
-                || stream.Scheme is not ("http" or "https") || stream.UserInfo.Length != 0 || stream.IsLoopback)
+            if (StreamPlaylists.EntryUrl(raw, null) is not { IsLoopback: false } stream)
             {
                 continue;
             }
