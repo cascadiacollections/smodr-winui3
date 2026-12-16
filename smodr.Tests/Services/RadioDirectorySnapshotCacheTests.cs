@@ -7,6 +7,8 @@ namespace smodr.Tests.Services;
 [TestClass]
 public sealed class RadioDirectorySnapshotCacheTests
 {
+    private static readonly string[] _distinctIds = ["one", "two"];
+
     [TestMethod]
     public async Task SnapshotSurvivesRestartAndExpires()
     {
@@ -79,6 +81,24 @@ public sealed class RadioDirectorySnapshotCacheTests
         var key = RadioDirectorySnapshotCache.SearchKey(" Jazz Station ");
         Assert.IsFalse(key.Contains("Jazz", StringComparison.OrdinalIgnoreCase));
         Assert.AreEqual(key, RadioDirectorySnapshotCache.SearchKey("jazz station"));
+    }
+
+    [TestMethod]
+    public async Task ASnapshotThatRepeatsAStationShowsItOnce()
+    {
+        // Snapshots saved before the directory dropped repeated records (#57) can still hold them.
+        var path = NewPath();
+        try
+        {
+            var cache = new RadioDirectorySnapshotCache(path);
+            await cache.StoreAsync("genre:jazz", (RadioStation[])[Station("one"), Station("two"), Station("one")]);
+            await cache.FlushAsync();
+
+            var restarted = new RadioDirectorySnapshotCache(path);
+            var stations = await restarted.GetAsync("genre:jazz", TimeSpan.FromDays(7));
+            CollectionAssert.AreEqual(_distinctIds, stations!.Select(station => station.Id).ToArray());
+        }
+        finally { DeleteTestDirectory(path); }
     }
 
     private static RadioStation Station(string id)

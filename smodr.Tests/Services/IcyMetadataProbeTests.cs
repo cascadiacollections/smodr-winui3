@@ -159,6 +159,56 @@ public sealed class IcyMetadataProbeTests
         Assert.IsFalse(result.IsSupported);
     }
 
+    [TestMethod]
+    [DataRow("+16")]
+    [DataRow("-16")]
+    [DataRow("0x10")]
+    [DataRow("1.6e1")]
+    [DataRow("16.0")]
+    [DataRow("0b10000")]
+    [DataRow("\u0661\u0666")]
+    [DataRow("\uFF11\uFF16")]
+    [DataRow("0000000000000016")]
+    [DataRow("1 6")]
+    [DataRow("")]
+    public async Task OnlyOneToFifteenPlainDigitsAreAnInterval(string value)
+    {
+        // The rule of shoutkit#328, shoutkit-android#384 and the extension's #290: anything else means no metadata,
+        // so no audio bytes are read as a title.
+        Assert.IsFalse((await ProbeWithIntervalsAsync(value)).IsSupported);
+    }
+
+    [TestMethod]
+    [DataRow("16")]
+    [DataRow("000000000000016")]
+    public async Task PlainDigitsAreAnInterval(string value)
+    {
+        Assert.IsTrue((await ProbeWithIntervalsAsync(value)).IsSupported);
+    }
+
+    [TestMethod]
+    public async Task HeadersThatDisagreeAreNotAnInterval()
+    {
+        Assert.IsFalse((await ProbeWithIntervalsAsync("16", "32")).IsSupported);
+        Assert.IsTrue((await ProbeWithIntervalsAsync("16", "16")).IsSupported);
+    }
+
+    private static async Task<IcyProbeResult> ProbeWithIntervalsAsync(params string[] values)
+    {
+        using var handler = new StubHandler(_ =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[17]) };
+            foreach (var value in values)
+            {
+                response.Headers.TryAddWithoutValidation("icy-metaint", value);
+            }
+
+            return response;
+        });
+        using var client = new HttpClient(handler, false);
+        return await new IcyMetadataProbe(client).ProbeAsync(new Uri("https://example.com/live"));
+    }
+
     private sealed class StubHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,

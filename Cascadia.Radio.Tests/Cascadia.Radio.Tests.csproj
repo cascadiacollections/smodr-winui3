@@ -17,6 +17,8 @@
     <Compile Include="../smodr.Tests/Services/LiveRadioRecoveryFallOverTests.cs" Link="Runtime/LiveRadioRecoveryFallOverTests.cs" />
     <Compile Include="../smodr.RadioCore/Services/PlaybackSleepTimer.cs" Link="Runtime/PlaybackSleepTimer.cs" />
     <Compile Include="../smodr.Tests/Services/PlaybackSleepTimerSuspendTests.cs" Link="Runtime/PlaybackSleepTimerSuspendTests.cs" />
+    <Compile Include="../smodr.RadioCore/Services/FailedListRetry.cs" Link="Runtime/FailedListRetry.cs" />
+    <Compile Include="../smodr.Tests/Services/FailedListRetryTests.cs" Link="Runtime/FailedListRetryTests.cs" />
     <PackageReference Include="MSTest" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />

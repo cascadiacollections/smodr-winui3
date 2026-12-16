@@ -115,6 +115,86 @@ public sealed class RadioMainViewModelTests
     }
 
     [TestMethod]
+    public async Task AnOfflineListReloadsWhenTheWindowComesBack()
+    {
+        var requests = 0;
+        var cache = new StubCache((RadioStation[])[new RadioStation { Id = "saved", Name = "Saved" }]);
+        RadioStation[] fresh = [new RadioStation { Id = "fresh" }];
+        using var viewModel = new RadioMainViewModel(
+            new StubPlayer(),
+            new StubDirectory((_, _) => Task.FromResult<IReadOnlyList<RadioStation>>([]),
+                _ => ++requests == 1
+                    ? throw new HttpRequestException("offline")
+                    : Task.FromResult<IReadOnlyList<RadioStation>>(fresh)),
+            new StubLibrary(), action => action(), cache);
+
+        await viewModel.LoadPopularAsync();
+        StringAssert.Contains(viewModel.Status, "Directory offline", StringComparison.Ordinal);
+
+        await viewModel.RetryFailedListsOnReturnAsync();
+        Assert.AreEqual(2, requests);
+        Assert.AreEqual("fresh", viewModel.PopularStations[0].Id);
+        Assert.AreEqual(string.Empty, viewModel.Status);
+
+        // Nothing failed since: coming back again asks nothing.
+        await viewModel.RetryFailedListsOnReturnAsync();
+        Assert.AreEqual(2, requests);
+    }
+
+    [TestMethod]
+    public async Task AFailedSearchReloadsWhenTheNetworkComesBack()
+    {
+        var requests = 0;
+        using var viewModel = new RadioMainViewModel(
+            new StubPlayer(),
+            new StubDirectory((_, _) => ++requests == 1
+                ? throw new HttpRequestException("offline")
+                : Task.FromResult<IReadOnlyList<RadioStation>>((RadioStation[])[new RadioStation { Id = "jazz" }])),
+            new StubLibrary(), action => action());
+
+        await viewModel.SearchAsync("jazz");
+        StringAssert.Contains(viewModel.Status, "Search unavailable", StringComparison.Ordinal);
+
+        await viewModel.RetryFailedListsOnNetworkAsync(false);
+        Assert.AreEqual(1, requests);
+        await viewModel.RetryFailedListsOnNetworkAsync(true);
+        Assert.AreEqual(2, requests);
+        Assert.HasCount(1, viewModel.SearchResults);
+    }
+
+    [TestMethod]
+    public async Task FavoritingTheNowPlayingStationSavesTheLinkThatWasPicked()
+    {
+        // A SHOUTcast tune-in plays a resolved stream whose URL can carry a token; the favorite keeps the tune-in.
+        var picked = new RadioStation
+        {
+            Id = "shoutcast:1",
+            Name = "One",
+            StreamUrl = "https://yp.shoutcast.com/sbin/tunein-station.pls?id=1"
+        };
+        var resolved = new RadioStation
+        {
+            Id = "shoutcast:1",
+            Name = "One",
+            StreamUrl = "https://stream.example/live?token=secret"
+        };
+        RadioStation? saved = null;
+        var library = new StubLibrary(toggleFavorite: station =>
+        {
+            saved = station;
+            return Task.CompletedTask;
+        });
+        using var viewModel = new RadioMainViewModel(new StubPlayer(),
+            new StubDirectory((_, _) => Task.FromResult<IReadOnlyList<RadioStation>>([])),
+            library, action => action(), streamResolver: new StubResolver((_, _) => Task.FromResult(resolved)));
+
+        await viewModel.TogglePlaybackAsync(picked);
+        Assert.AreSame(resolved, viewModel.CurrentStation);
+        await viewModel.ToggleFavoriteAsync(viewModel.CurrentStation!);
+        Assert.AreSame(picked, saved);
+    }
+
+    [TestMethod]
     public async Task GenreWarmupPopulatesOnlyMissingSnapshots()
     {
         var requests = 0;
