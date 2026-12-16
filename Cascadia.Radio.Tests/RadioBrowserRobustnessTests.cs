@@ -279,15 +279,8 @@ public sealed class RadioBrowserRobustnessTests
         Array.Fill(bytes, (byte)' ');
         Encoding.UTF8.GetBytes(json, bytes);
         var content = new StreamContent(new MemoryStream(bytes, false));
-        if (declareLength)
-        {
-            content.Headers.ContentLength = size;
-        }
-        else
-        {
-            content.Headers.ContentLength = null;
-        }
-
+        // An explicit null stops StreamContent from computing the length, so the body is read as a stream.
+        content.Headers.ContentLength = declareLength ? size : null;
         return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
     }
 
