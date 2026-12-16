@@ -190,8 +190,8 @@ internal sealed class LiveRadioRecovery : IDisposable
     }
 
     /// <summary>
-    ///     The streams a playlist read while <paramref name="epoch" /> was current resolved to. Returns false, and
-    ///     changes nothing, when that request is no longer current.
+    ///     The streams a playlist read while <paramref name="epoch" /> was current resolved to, handed to the player
+    ///     now: the stall ceiling restarts. Returns false, and changes nothing, when that request is no longer current.
     /// </summary>
     public bool UseCandidates(long epoch, StreamCandidates candidates)
     {
@@ -204,6 +204,13 @@ internal sealed class LiveRadioRecovery : IDisposable
             }
 
             _candidates = candidates;
+            // The player is given the first entry now: its stall ceiling starts here, not at Begin, so the
+            // playlist read is not taken from its window (shoutkit#328, shoutkit-android#384).
+            if (!_playing)
+            {
+                ArmLocked(TimerKind.Stall, _stallTimeout);
+            }
+
             return true;
         }
     }

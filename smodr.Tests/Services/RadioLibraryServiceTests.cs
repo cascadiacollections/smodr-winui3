@@ -7,6 +7,8 @@ namespace smodr.Tests.Services;
 public sealed class RadioLibraryServiceTests
 {
     private static readonly string[] _expectedRecentIds = ["first", "second"];
+    private static readonly string[] _distinctFavoriteNames = ["One", "Plain", "Two"];
+    private static readonly string[] _distinctRecentIds = ["two", "one"];
 
     [TestMethod]
     public async Task FavoritesAndRecentsSurviveRestart()
@@ -273,6 +275,47 @@ public sealed class RadioLibraryServiceTests
 
             Assert.IsFalse(library.IsFavorite(station));
             Assert.IsFalse(new RadioLibraryService(filePath).IsFavorite(station));
+        }
+        finally
+        {
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+        }
+    }
+
+    [TestMethod]
+    public async Task ALibraryThatRepeatsAStationShowsItOnce()
+    {
+        // Older builds, a hand-edited file or a merged backup can list one station twice; a list keyed by
+        // station crashed on Android TV (shoutkit-android#384).
+        var filePath = Path.Combine(Path.GetTempPath(), $"shoutkit-library-{Guid.NewGuid():N}.json");
+        try
+        {
+            await File.WriteAllTextAsync(filePath, """
+                {"SchemaVersion":1,
+                 "Favorites":[
+                   {"stationuuid":"one","name":"One","url_resolved":"https://example.com/one"},
+                   {"stationuuid":"ONE","name":"One again","url_resolved":"https://example.com/one-b"},
+                   {"stationuuid":"","name":"Plain","url_resolved":"https://example.com/plain"},
+                   {"stationuuid":"","name":"Plain again","url_resolved":"https://example.com/plain"},
+                   {"stationuuid":"two","name":"Two","url_resolved":"https://example.com/two"}],
+                 "Recents":[
+                   {"stationuuid":"two","name":"Two","url_resolved":"https://example.com/two"},
+                   {"stationuuid":"two","name":"Two","url_resolved":"https://example.com/two"},
+                   {"stationuuid":"one","name":"One","url_resolved":"https://example.com/one"}]}
+                """);
+
+            var library = new RadioLibraryService(filePath);
+            CollectionAssert.AreEqual(_distinctFavoriteNames,
+                library.Favorites.Select(station => station.Name).ToArray());
+            CollectionAssert.AreEqual(_distinctRecentIds, library.Recents.Select(station => station.Id).ToArray());
+
+            // Removing the favorite removes it, rather than uncovering its repeat.
+            await library.ToggleFavoriteAsync(new RadioStation { Id = "one", StreamUrl = "https://example.com/one" });
+            Assert.IsFalse(new RadioLibraryService(filePath).IsFavorite(
+                new RadioStation { Id = "one", StreamUrl = "https://example.com/one" }));
         }
         finally
         {

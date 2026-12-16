@@ -106,9 +106,34 @@ public sealed class IcyMetadataProbe(HttpClient httpClient) : ITrackMetadataProb
             : contentHeaders.TryGetValues("icy-metaint", out var contentValues)
                 ? contentValues
                 : null;
-        return values is not null
-               && int.TryParse(values.FirstOrDefault(), NumberStyles.None, CultureInfo.InvariantCulture, out interval)
-               && interval is > 0 and <= MaxMetadataInterval;
+        if (values is null)
+        {
+            return false;
+        }
+
+        // Every header must be 1 to 15 plain ASCII digits and agree: "+16", "0x10", "1.6e1", other scripts' digits
+        // or two different values mean no metadata, so no audio bytes are read as a title (shoutkit#328).
+        long? agreed = null;
+        foreach (var value in values)
+        {
+            if (value.Length is < 1 or > 15 || !value.All(char.IsAsciiDigit)
+                                            || !long.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture,
+                                                out var parsed)
+                                            || (agreed is { } earlier && earlier != parsed))
+            {
+                return false;
+            }
+
+            agreed = parsed;
+        }
+
+        if (agreed is not { } found || found is < 1 or > MaxMetadataInterval)
+        {
+            return false;
+        }
+
+        interval = (int)found;
+        return true;
     }
 
     internal static string Decode(byte[] bytes)

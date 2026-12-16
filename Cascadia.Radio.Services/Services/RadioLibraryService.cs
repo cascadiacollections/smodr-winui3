@@ -198,8 +198,8 @@ public sealed class RadioLibraryService : IRadioLibraryService
                 var data = JsonSerializer.Deserialize(File.ReadAllText(_filePath),
                                RadioServicesJsonContext.Default.RadioLibraryData) ??
                            new RadioLibraryData();
-                data.Favorites ??= [];
-                data.Recents ??= [];
+                data.Favorites = StationLists.Distinct(data.Favorites ?? []);
+                data.Recents = StationLists.Distinct(data.Recents ?? []);
                 _readOnly = data.SchemaVersion > CurrentSchemaVersion;
                 return data;
             }

@@ -52,7 +52,7 @@ public sealed class RadioDirectorySnapshotCache : IRadioDirectorySnapshotCache
             _entries[key] = new CacheEntry
             {
                 SavedAt = _clock.GetUtcNow(),
-                Stations = [.. stations.Where(IsValidStation).Take(MaxStations)]
+                Stations = StationLists.Distinct(stations.Where(IsValidStation).Take(MaxStations))
             };
             _entries = _entries
                 .OrderByDescending(item => item.Value.SavedAt)
@@ -121,7 +121,7 @@ public sealed class RadioDirectorySnapshotCache : IRadioDirectorySnapshotCache
                     item => new CacheEntry
                     {
                         SavedAt = item.Value.SavedAt,
-                        Stations = [.. item.Value.Stations.Where(IsValidStation).Take(MaxStations)]
+                        Stations = StationLists.Distinct(item.Value.Stations.Where(IsValidStation).Take(MaxStations))
                     },
                     StringComparer.Ordinal);
             lock (_gate)

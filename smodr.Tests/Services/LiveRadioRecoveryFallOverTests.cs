@@ -174,6 +174,49 @@ public sealed class LiveRadioRecoveryFallOverTests
         Assert.IsTrue(recovery.IsCurrent(epoch));
     }
 
+    [TestMethod]
+    public async Task AnEntryHandedOverAfterAPlaylistReadGetsTheWholeStallWindow()
+    {
+        // The ceiling starts when the player is given the stream (shoutkit#328, shoutkit-android#384), so the
+        // time the playlist read took is not taken from the first entry's window.
+        var clock = new FakeTimeProvider();
+        var restarts = Channel.CreateUnbounded<long>();
+        var diagnostics = new RuntimeDiagnosticCounters();
+        using var recovery = new LiveRadioRecovery(epoch => restarts.Writer.TryWrite(epoch), _ => { }, clock,
+            diagnostics: diagnostics);
+        var epoch = recovery.Begin();
+        clock.Advance(TimeSpan.FromSeconds(9));
+        Assert.IsTrue(recovery.UseCandidates(epoch, Candidates(_first, _second)));
+        clock.Advance(TimeSpan.FromSeconds(29));
+        await Task.Delay(100);
+        Assert.AreEqual(_first, recovery.CurrentStream);
+        Assert.AreEqual(0L, diagnostics.Snapshot()[nameof(RuntimeCounter.StreamFallOver)]);
+
+        // An entry that never reports a state still gives way at its own ceiling, without spending the budget.
+        clock.Advance(TimeSpan.FromSeconds(1));
+        await AdvanceUntilRestartAsync(clock, restarts.Reader);
+        Assert.AreEqual(_second, recovery.CurrentStream);
+        Assert.AreEqual(0L, diagnostics.Snapshot()[nameof(RuntimeCounter.RecoveryRetryScheduled)]);
+    }
+
+    [TestMethod]
+    public async Task RepeatedBufferingAfterTheHandOverDoesNotPushTheCeilingBack()
+    {
+        var clock = new FakeTimeProvider();
+        var restarts = Channel.CreateUnbounded<long>();
+        using var recovery = new LiveRadioRecovery(epoch => restarts.Writer.TryWrite(epoch), _ => { }, clock);
+        var epoch = recovery.Begin();
+        Assert.IsTrue(recovery.UseCandidates(epoch, Candidates(_first, _second)));
+        for (var second = 0; second < 30; second += 5)
+        {
+            recovery.Buffering();
+            clock.Advance(TimeSpan.FromSeconds(5));
+        }
+
+        await AdvanceUntilRestartAsync(clock, restarts.Reader);
+        Assert.AreEqual(_second, recovery.CurrentStream);
+    }
+
     private static async Task<long> AdvanceUntilRestartAsync(FakeTimeProvider clock, ChannelReader<long> restarts)
     {
         for (var step = 0; step < 300; step++)
