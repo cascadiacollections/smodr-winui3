@@ -86,4 +86,34 @@ public sealed class IcyTrackParserTests
     {
         Assert.IsNull(IcyTrackParser.Parse(raw, "Radio One"));
     }
+
+    // Dialect cases from the 2026-12-15 sibling round (shoutkit-browser-extension#285, shoutkit#324).
+    [TestMethod]
+    [DataRow("title=\"Boom Boom Pow\",artist=Black Eyed Peas", "Boom Boom Pow", "Black Eyed Peas")]
+    [DataRow("StreamTitle=' - Orphan Title';", "Orphan Title", null)]
+    [DataRow("text=\"Ada - Night Drive\" song_spot=\"M\" MediaBaseId=\"1187579\"", "Night Drive", "Ada")]
+    [DataRow("StreamTitle='Sólstöður - Café';", "Café", "Sólstöður")]
+    public void ParsesSiblingDialectCases(string raw, string title, string? artist)
+    {
+        var result = IcyTrackParser.Parse(raw, "Radio One");
+        Assert.IsNotNull(result);
+        Assert.AreEqual(title, result.Title);
+        Assert.AreEqual(artist, result.Artist);
+    }
+
+    // Leftover key=' / key=" text is wire format, not a song (shoutkit-android#379).
+    [TestMethod]
+    [DataRow("title=Song='x")]
+    [DataRow("title=Song=\"x")]
+    [DataRow("title=Song,artist=Ada='x")]
+    [DataRow("artist=\"Ada\",title=\"Song='x\"")]
+    [DataRow("title='Song';artist='Ada=\"x'")]
+    [DataRow("StreamTitle='Ada='x - ';")]
+    [DataRow("StreamTitle='Ada='x - Song';")]
+    [DataRow("StreamTitle=' - text=\"Spot Block Start\" amgTrackId=\"1\"';")]
+    public void SuppressesKeyValueLeftovers(string raw)
+    {
+        Assert.IsNull(IcyTrackParser.Parse(raw, "Radio One"));
+        Assert.IsFalse(IcyTrackParser.IsDamagedSongCue(raw, "Radio One"));
+    }
 }

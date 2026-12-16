@@ -68,6 +68,61 @@ public sealed class LiveRadioRecoveryDeterministicTests
         Assert.IsTrue(recovery.IsCurrent(epoch));
     }
 
+    // Parity with shoutkit-android#377, shoutkit#324 and shoutkit-browser-extension#288: a station that hangs up
+    // a few seconds after every rejoin spends one budget (2, 4 and 8 s), then shows the error.
+    [TestMethod]
+    public async Task StationThatHangsUpSoonAfterEveryRejoinGivesUpAfterThreeRejoins()
+    {
+        var clock = new FakeTimeProvider();
+        var restarts = Channel.CreateUnbounded<long>();
+        var exhausted = 0;
+        using var recovery = new LiveRadioRecovery(epoch => restarts.Writer.TryWrite(epoch), _ => exhausted++, clock);
+        recovery.Begin();
+        recovery.Playing();
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            clock.Advance(TimeSpan.FromSeconds(5));
+            recovery.Fail();
+            clock.Advance(TimeSpan.FromSeconds(2 << attempt));
+            await restarts.Reader.ReadAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(3));
+            recovery.Playing();
+        }
+
+        clock.Advance(TimeSpan.FromSeconds(5));
+        recovery.Fail();
+
+        Assert.AreEqual(1, exhausted);
+        Assert.IsFalse(recovery.IsRequested);
+        Assert.IsFalse(restarts.Reader.TryRead(out _));
+    }
+
+    [TestMethod]
+    [DataRow(29, 1)]
+    [DataRow(30, 0)]
+    public async Task OnlyThirtySecondsOfPlayEarnTheBudgetBack(int playedSeconds, int expectedExhausted)
+    {
+        var clock = new FakeTimeProvider();
+        var restarts = Channel.CreateUnbounded<long>();
+        var exhausted = 0;
+        using var recovery = new LiveRadioRecovery(epoch => restarts.Writer.TryWrite(epoch), _ => exhausted++, clock);
+        recovery.Begin();
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            recovery.Playing();
+            clock.Advance(TimeSpan.FromSeconds(1));
+            recovery.Fail();
+            clock.Advance(TimeSpan.FromSeconds(2 << attempt));
+            await restarts.Reader.ReadAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(3));
+        }
+
+        recovery.Playing();
+        clock.Advance(TimeSpan.FromSeconds(playedSeconds));
+        recovery.Fail();
+
+        Assert.AreEqual(expectedExhausted, exhausted);
+        Assert.AreEqual(expectedExhausted == 0, recovery.IsRequested);
+    }
+
     [TestMethod]
     public void InvalidTimerConfigurationFailsSynchronously()
     {

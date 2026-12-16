@@ -80,9 +80,12 @@ public static class IcyTrackParser
 
             if (fields.TryGetValue("title", out var title) && !string.IsNullOrWhiteSpace(title))
             {
+                // Split fields get the same key=' / key=" check as a combined title: "title=Song='x" is wire
+                // format, not a song.
                 var artistField = fields.GetValueOrDefault("artist")?.Trim();
-                return new RadioTrackInfo(title.Trim(),
-                    string.IsNullOrWhiteSpace(artistField) ? null : artistField);
+                return IsWireSoup(title) || (artistField is not null && IsWireSoup(artistField))
+                    ? null
+                    : new RadioTrackInfo(title.Trim(), string.IsNullOrWhiteSpace(artistField) ? null : artistField);
             }
 
             return null;
