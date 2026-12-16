@@ -47,7 +47,9 @@ public partial class App : Application
         services.AddHttpClient("playlists", client => client.Timeout = Timeout.InfiniteTimeSpan)
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
             {
-                AllowAutoRedirect = true, MaxAutomaticRedirections = 5, UseCookies = false
+                AllowAutoRedirect = true,
+                MaxAutomaticRedirections = 5,
+                UseCookies = false
             });
         services.AddSingleton(provider => new PlaylistResolver(new HttpPlaylistSource(
             provider.GetRequiredService<IHttpClientFactory>().CreateClient("playlists"),

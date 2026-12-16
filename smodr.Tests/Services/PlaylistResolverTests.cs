@@ -27,7 +27,7 @@ public sealed class PlaylistResolverTests
 
     private static PlaylistResolution.Streams Streams(params string[] urls)
     {
-        return new PlaylistResolution.Streams([.. urls.Select(static url => new Uri(url))]);
+        return new PlaylistResolution.Streams(urls.Select(static url => new Uri(url)).ToArray());
     }
 
     private static PlaylistResolution.Failed Failed(PlaylistFailure reason)
