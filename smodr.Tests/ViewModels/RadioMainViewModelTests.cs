@@ -119,12 +119,13 @@ public sealed class RadioMainViewModelTests
     {
         var requests = 0;
         var cache = new StubCache((RadioStation[])[new RadioStation { Id = "saved", Name = "Saved" }]);
+        RadioStation[] fresh = [new RadioStation { Id = "fresh" }];
         using var viewModel = new RadioMainViewModel(
             new StubPlayer(),
             new StubDirectory((_, _) => Task.FromResult<IReadOnlyList<RadioStation>>([]),
                 _ => ++requests == 1
                     ? throw new HttpRequestException("offline")
-                    : Task.FromResult<IReadOnlyList<RadioStation>>([new RadioStation { Id = "fresh" }])),
+                    : Task.FromResult<IReadOnlyList<RadioStation>>(fresh)),
             new StubLibrary(), action => action(), cache);
 
         await viewModel.LoadPopularAsync();
@@ -148,7 +149,7 @@ public sealed class RadioMainViewModelTests
             new StubPlayer(),
             new StubDirectory((_, _) => ++requests == 1
                 ? throw new HttpRequestException("offline")
-                : Task.FromResult<IReadOnlyList<RadioStation>>([new RadioStation { Id = "jazz", Name = "Jazz" }])),
+                : Task.FromResult<IReadOnlyList<RadioStation>>((RadioStation[])[new RadioStation { Id = "jazz" }])),
             new StubLibrary(), action => action());
 
         await viewModel.SearchAsync("jazz");
