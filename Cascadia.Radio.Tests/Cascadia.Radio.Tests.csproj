@@ -14,6 +14,8 @@
     <Compile Include="../smodr/Services/PlaybackEnvironmentPolicy.cs" Link="Runtime/PlaybackEnvironmentPolicy.cs" />
     <Compile Include="../smodr.Tests/Services/PlaybackEnvironmentPolicyTests.cs" Link="Runtime/PlaybackEnvironmentPolicyTests.cs" />
     <Compile Include="../smodr.Tests/Services/LiveRadioRecoveryDeterministicTests.cs" Link="Runtime/LiveRadioRecoveryDeterministicTests.cs" />
+    <Compile Include="../smodr.RadioCore/Services/PlaybackSleepTimer.cs" Link="Runtime/PlaybackSleepTimer.cs" />
+    <Compile Include="../smodr.Tests/Services/PlaybackSleepTimerSuspendTests.cs" Link="Runtime/PlaybackSleepTimerSuspendTests.cs" />
     <PackageReference Include="MSTest" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
@@ -21,6 +23,7 @@
     <ProjectReference Include="../Cascadia.Radio.Services/Cascadia.Radio.Services.csproj" />
     <Compile Include="../smodr.Tests/Services/IcyTrackParserTests.cs" Link="Services/IcyTrackParserTests.cs" />
     <Compile Include="../smodr.Tests/Services/IcyTrackParserFuzzTests.cs" Link="Services/IcyTrackParserFuzzTests.cs" />
+    <Compile Include="../smodr.Tests/Services/IcyTrackParserPropertyTests.cs" Link="Services/IcyTrackParserPropertyTests.cs" />
     <Compile Include="../smodr.Tests/Services/IcyTrackMonitorTests.cs" Link="Services/IcyTrackMonitorTests.cs" />
     <Compile Include="../smodr.Tests/Services/IcyMetadataProbeTests.cs" Link="Services/IcyMetadataProbeTests.cs" />
     <Compile Include="../smodr.Tests/Services/IcyMetadataStreamReaderTests.cs" Link="Services/IcyMetadataStreamReaderTests.cs" />

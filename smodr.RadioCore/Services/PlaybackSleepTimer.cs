@@ -1,8 +1,14 @@
 namespace smodr.Services;
 
-/// <summary>A one-shot wall-clock timer independent of the current station.</summary>
+/// <summary>
+///     A one-shot timer independent of the current station. It fires after its duration of awake time or at
+///     its wall-clock deadline, whichever comes first. .NET timers stop while Windows sleeps, so a deadline
+///     that passes during system sleep fires within one 10-second poll of resume, as the countdown shows; a wall
+///     clock set back does not delay it.
+/// </summary>
 public sealed class PlaybackSleepTimer : IDisposable
 {
+    private static readonly TimeSpan _wallClockPoll = TimeSpan.FromSeconds(10);
     private readonly TimeProvider _clock;
     private readonly Func<TimeSpan, CancellationToken, Task> _delay;
     private readonly Lock _gate = new();
@@ -71,6 +77,7 @@ public sealed class PlaybackSleepTimer : IDisposable
 
         CancellationTokenSource? previous;
         CancellationTokenSource current;
+        DateTimeOffset endsAt;
         long generation;
         lock (_gate)
         {
@@ -78,12 +85,13 @@ public sealed class PlaybackSleepTimer : IDisposable
             previous = _cancellation;
             current = new CancellationTokenSource();
             _cancellation = current;
-            _endsAt = _clock.GetUtcNow() + duration;
+            endsAt = _clock.GetUtcNow() + duration;
+            _endsAt = endsAt;
             generation = ++_generation;
         }
 
         CancelPrevious(previous);
-        _ = RunAsync(duration, generation, current);
+        _ = RunAsync(duration, endsAt, generation, current);
     }
 
     public void Cancel()
@@ -105,12 +113,21 @@ public sealed class PlaybackSleepTimer : IDisposable
         CancelPrevious(previous);
     }
 
-    private async Task RunAsync(TimeSpan duration, long generation, CancellationTokenSource cancellation)
+    private async Task RunAsync(TimeSpan duration, DateTimeOffset endsAt, long generation,
+        CancellationTokenSource cancellation)
     {
         var elapsed = false;
         try
         {
-            await _delay(duration, cancellation.Token).ConfigureAwait(false);
+            using (var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellation.Token))
+            {
+                var awake = _delay(duration, stop.Token);
+                var wallClock = WaitForWallClockAsync(endsAt, stop.Token);
+                var first = await Task.WhenAny(awake, wallClock).ConfigureAwait(false);
+                await stop.CancelAsync().ConfigureAwait(false);
+                await first.ConfigureAwait(false);
+            }
+
             lock (_gate)
             {
                 if (!_disposed && !cancellation.IsCancellationRequested && generation == _generation)
@@ -145,6 +162,17 @@ public sealed class PlaybackSleepTimer : IDisposable
         {
             try { Elapsed?.Invoke(this, EventArgs.Empty); }
             catch (Exception exception) { AppDiagnostics.Record("sleep-timer.elapsed", exception); }
+        }
+    }
+
+    private async Task WaitForWallClockAsync(DateTimeOffset endsAt, CancellationToken cancellationToken)
+    {
+        for (var remaining = endsAt - _clock.GetUtcNow();
+             remaining > TimeSpan.Zero;
+             remaining = endsAt - _clock.GetUtcNow())
+        {
+            await Task.Delay(remaining < _wallClockPoll ? remaining : _wallClockPoll, _clock, cancellationToken)
+                .ConfigureAwait(false);
         }
     }
 

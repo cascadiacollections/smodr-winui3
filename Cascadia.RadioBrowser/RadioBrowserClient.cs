@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Cascadia.RadioBrowser;
 
@@ -115,11 +116,24 @@ public sealed class RadioBrowserClient
         };
         return await ReadAsync($"json/{path}?limit=1000", bytes =>
         {
-            var values = JsonSerializer.Deserialize(bytes.Span, RadioBrowserJsonContext.Default.DirectoryValueArray)
-                         ?? throw new JsonException();
-            return values.Length > MaxRows
-                ? throw new InvalidDataException("Too many directory values.")
-                : (IReadOnlyList<DirectoryValue>)Array.AsReadOnly(values);
+            using var document = JsonDocument.Parse(bytes);
+            if (document.RootElement.ValueKind != JsonValueKind.Array ||
+                document.RootElement.GetArrayLength() > MaxRows)
+            {
+                throw new InvalidDataException("Invalid or excessive directory values.");
+            }
+
+            var values = new List<DirectoryValue>();
+            foreach (var item in document.RootElement.EnumerateArray())
+            {
+                if (Decode(item, RadioBrowserJsonContext.Default.DirectoryValue) is { } value
+                    && Text(value.Name) is { Length: > 0 } name)
+                {
+                    values.Add(value with { Name = name });
+                }
+            }
+
+            return (IReadOnlyList<DirectoryValue>)values.AsReadOnly();
         }, cancellationToken).ConfigureAwait(false);
     }
 
@@ -175,8 +189,8 @@ public sealed class RadioBrowserClient
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                var station = item.Deserialize(RadioBrowserJsonContext.Default.Station);
-                if (station is null || string.IsNullOrWhiteSpace(station.Name)
+                var station = Normalize(Decode(item, RadioBrowserJsonContext.Default.Station));
+                if (station is null || station.Name.Length == 0
                                     || !Uri.TryCreate(station.ResolvedUrl, UriKind.Absolute, out var url)
                                     || url.Scheme is not ("http" or "https"))
                 {
@@ -194,6 +208,44 @@ public sealed class RadioBrowserClient
 
             return (IReadOnlyList<Station>)result.AsReadOnly();
         }, token);
+    }
+
+    /// <summary>One malformed record (a mistyped field or a non-object element) skips that record, not the page.</summary>
+    private static T? Decode<T>(JsonElement item, JsonTypeInfo<T> type) where T : class
+    {
+        if (item.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        try { return item.Deserialize(type); }
+        catch (JsonException) { return null; }
+    }
+
+    /// <summary>A JSON null reads as empty text, and padding is not part of a URL, ID or name.</summary>
+    private static Station? Normalize(Station? station)
+    {
+        return station is null
+            ? null
+            : station with
+            {
+                StationUuid = Text(station.StationUuid),
+                Name = Text(station.Name),
+                Url = Text(station.Url),
+                ResolvedUrl = Text(station.ResolvedUrl),
+                Homepage = Text(station.Homepage),
+                Favicon = Text(station.Favicon),
+                Tags = Text(station.Tags),
+                CountryCode = Text(station.CountryCode),
+                State = Text(station.State),
+                Language = Text(station.Language),
+                Codec = Text(station.Codec)
+            };
+    }
+
+    private static string Text(string? value)
+    {
+        return value?.Trim() ?? "";
     }
 
     private async Task<T> ReadAsync<T>(string path, Func<ReadOnlyMemory<byte>, T> parse, CancellationToken token)

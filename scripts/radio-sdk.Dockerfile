@@ -22,6 +22,7 @@ COPY Cascadia.Radio.Services/ ./Cascadia.Radio.Services/
 COPY Cascadia.Radio.Tests/ ./Cascadia.Radio.Tests/
 COPY smodr.Tests/ ./smodr.Tests/
 COPY smodr/Services/LiveRadioRecovery.cs smodr/Services/PlaybackEnvironmentPolicy.cs ./smodr/Services/
+COPY smodr.RadioCore/Services/PlaybackSleepTimer.cs ./smodr.RadioCore/Services/
 COPY samples/ ./samples/
 COPY scripts/validate-portable-radio.sh ./scripts/
 FROM dependencies AS tests

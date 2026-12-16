@@ -14,7 +14,8 @@ public sealed class DnsMirrorProvider(
     private readonly Lock _gate = new();
     private Uri[] _cached = [];
     private Task? _refresh;
-    private DateTimeOffset _refreshAfter;
+    private DateTimeOffset _refreshedAt;
+    private TimeSpan _refreshInterval;
 
     public async Task<IReadOnlyList<Uri>> GetServersAsync(CancellationToken cancellationToken = default)
     {
@@ -22,7 +23,9 @@ public sealed class DnsMirrorProvider(
         Task? refresh;
         lock (_gate)
         {
-            if (_clock.GetUtcNow() >= _refreshAfter && (_refresh is null || _refresh.IsCompleted))
+            // A clock set back makes the age negative. That is stale, not fresh for the whole jump.
+            var age = _clock.GetUtcNow() - _refreshedAt;
+            if ((age < TimeSpan.Zero || age >= _refreshInterval) && (_refresh is null || _refresh.IsCompleted))
             {
                 _refresh = RefreshAsync();
             }
@@ -58,7 +61,8 @@ public sealed class DnsMirrorProvider(
             lock (_gate)
             {
                 _cached = servers;
-                _refreshAfter = _clock.GetUtcNow() + TimeSpan.FromHours(6);
+                _refreshedAt = _clock.GetUtcNow();
+                _refreshInterval = TimeSpan.FromHours(6);
             }
         }
         catch (Exception exception) when (exception is SocketException or IOException or InvalidDataException
@@ -77,7 +81,8 @@ public sealed class DnsMirrorProvider(
                     _cached = [new Uri("https://all.api.radio-browser.info/")];
                 }
 
-                _refreshAfter = _clock.GetUtcNow() + TimeSpan.FromMinutes(1);
+                _refreshedAt = _clock.GetUtcNow();
+                _refreshInterval = TimeSpan.FromMinutes(1);
             }
         }
     }
