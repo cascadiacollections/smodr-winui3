@@ -12,6 +12,7 @@ using smodr.Models;
 using smodr.Services;
 using smodr.ViewModels;
 using Windows.Graphics;
+using Windows.Networking.Connectivity;
 using Windows.System;
 using Windows.UI;
 using WinRT.Interop;
@@ -33,6 +34,7 @@ public sealed partial class MainWindow : Window
     private bool _closed;
     private bool _closingAfterFlush;
     private bool _licensesOpen;
+    private bool _watchingNetwork;
 
     internal MainWindow(RadioMainViewModel viewModel, RadioSettingsViewModel settings,
         RadioStreamPrewarmer? prewarmer = null, RadioJumpList? jumpList = null)
@@ -64,6 +66,8 @@ public sealed partial class MainWindow : Window
         UpdateLibraryVisibility();
         UpdateJumpList();
         Closed += MainWindow_Closed;
+        Activated += MainWindow_Activated;
+        WatchNetwork();
         _ = LoadAndWarmAsync();
     }
 
@@ -161,6 +165,15 @@ public sealed partial class MainWindow : Window
     {
         Settings.PropertyChanged -= Settings_PropertyChanged;
         _closed = true;
+        Activated -= MainWindow_Activated;
+        if (_watchingNetwork)
+        {
+            try { NetworkInformation.NetworkStatusChanged -= NetworkInformation_NetworkStatusChanged; }
+            catch (Exception exception) { AppDiagnostics.Record("window.network-unwatch", exception); }
+
+            _watchingNetwork = false;
+        }
+
         _warmupCancellation.Cancel();
         _prewarmer?.Clear();
         _sleepCountdownTimer.Stop();
@@ -177,6 +190,51 @@ public sealed partial class MainWindow : Window
         HeroArtwork.AccentColorChanged -= HeroArtwork_AccentColorChanged;
         ViewModel.Dispose();
         _warmupCancellation.Dispose();
+    }
+
+    // A list that failed offline reloads when the listener comes back to the window or the network comes back,
+    // rather than keeping its error until a manual retry (shoutkit#328, shoutkit-android#384). The player is not
+    // restarted from here: its own network policy resumes a stream that the network took away.
+    private void MainWindow_Activated(object sender, WindowActivatedEventArgs args)
+    {
+        if (!_closed && args.WindowActivationState != WindowActivationState.Deactivated)
+        {
+            _ = ViewModel.RetryFailedListsOnReturnAsync();
+        }
+    }
+
+    private void WatchNetwork()
+    {
+        try
+        {
+            NetworkInformation.NetworkStatusChanged += NetworkInformation_NetworkStatusChanged;
+            _watchingNetwork = true;
+        }
+        catch (Exception exception) { AppDiagnostics.Record("window.network-watch", exception); }
+    }
+
+    private void NetworkInformation_NetworkStatusChanged(object sender)
+    {
+        bool connected;
+        try
+        {
+            // The same test as the player's: any connected profile, without requiring NCSI internet access.
+            connected = NetworkInformation.GetConnectionProfiles().Any(profile =>
+                profile.GetNetworkConnectivityLevel() != NetworkConnectivityLevel.None);
+        }
+        catch (Exception exception)
+        {
+            AppDiagnostics.Record("window.network-read", exception);
+            return;
+        }
+
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (!_closed)
+            {
+                _ = ViewModel.RetryFailedListsOnNetworkAsync(connected);
+            }
+        });
     }
 
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)

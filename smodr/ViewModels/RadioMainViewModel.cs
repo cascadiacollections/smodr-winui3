@@ -19,6 +19,7 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
     private readonly Func<bool> _canPrefetch;
     private readonly IRadioDirectoryService _directory;
     private readonly Action<Action> _dispatch;
+    private readonly FailedListRetry _failedLists = new();
     private readonly IRadioLibraryService _library;
     private readonly CancellationTokenSource _lifetimeCancellation = new();
     private readonly IStationPlayReporter? _playReporter;
@@ -32,10 +33,12 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
     private int _disposed;
     private bool _loadingPopular;
     private bool _loadingSearch;
+    private RadioStation? _playedForm;
     private int _removedFavoriteIndex = -1;
     private bool _reportCurrentStation;
     private CancellationTokenSource? _searchCancellation;
     private int _searchVersion;
+    private RadioStation? _selectedStation;
     private CancellationTokenSource? _selectionCancellation;
     private int _selectionVersion;
     private Task? _shutdown;
@@ -216,12 +219,12 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
 
     public Task LoadPopularAsync()
     {
-        return RunTracked(LoadPopularCoreAsync);
+        return RunTracked(() => LoadPopularCoreAsync(false));
     }
 
-    private async Task LoadPopularCoreAsync()
+    private async Task LoadPopularCoreAsync(bool reload)
     {
-        if (_lifetimeCancellation.IsCancellationRequested || PopularStations.Count > 0)
+        if (_lifetimeCancellation.IsCancellationRequested || (PopularStations.Count > 0 && !reload))
         {
             return;
         }
@@ -245,6 +248,7 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
                 return;
             }
 
+            _failedLists.Loaded(DirectoryList.Popular);
             Replace(PopularStations, stations);
             Status = PopularStations.Count == 0 ? "Nothing here yet" : string.Empty;
             await StoreCachedAsync(RadioDirectorySnapshotCache.PopularKey(60), stations);
@@ -257,6 +261,7 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
             if (!_lifetimeCancellation.IsCancellationRequested)
             {
                 AppDiagnostics.Record("popular.load", ex);
+                _failedLists.Failed(DirectoryList.Popular, () => RunTracked(() => LoadPopularCoreAsync(true)));
                 Status = PopularStations.Count > 0
                     ? "Showing saved stations · Directory offline"
                     : $"Directory unavailable: {ex.Message}";
@@ -387,6 +392,8 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
             return;
         }
 
+        // A new search replaces one that failed: coming back retries this one, not that.
+        _failedLists.Loaded(DirectoryList.Search);
         _loadingSearch = true;
         UpdateLoading();
         Status = loadingStatus;
@@ -420,6 +427,7 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
             if (!cancellation.IsCancellationRequested && version == Volatile.Read(ref _searchVersion))
             {
                 AppDiagnostics.Record("directory.search", ex);
+                _failedLists.Failed(DirectoryList.Search, () => SearchCoreAsync(search, loadingStatus, cacheKey));
                 Status = SearchResults.Count > 0
                     ? "Showing saved stations · Directory offline"
                     : $"Search unavailable: {ex.Message}";
@@ -496,6 +504,8 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
                 return;
             }
 
+            _selectedStation = station;
+            _playedForm = resolved;
             await _audio.PlayStationAsync(resolved);
             if (cancellation.IsCancellationRequested || version != _selectionVersion ||
                 Volatile.Read(ref _disposed) != 0)
@@ -663,7 +673,37 @@ public partial class RadioMainViewModel : ObservableObject, IDisposable
 
     public Task ToggleFavoriteAsync(RadioStation station)
     {
-        return RunTracked(() => ToggleFavoriteCoreAsync(station));
+        var saved = SavedForm(station);
+        return RunTracked(() => ToggleFavoriteCoreAsync(saved));
+    }
+
+    /// <summary>
+    ///     The station as the listener picked it. The player is given a resolved form (a SHOUTcast tune-in's stream,
+    ///     whose URL can carry a <c>?token=</c>), and the now-playing favorite button sees that form; saving it would
+    ///     keep an entry that expires (shoutkit#328, shoutkit-browser-extension#290).
+    /// </summary>
+    private RadioStation SavedForm(RadioStation station)
+    {
+        return _selectedStation is { } selected && ReferenceEquals(station, _playedForm) ? selected : station;
+    }
+
+    /// <summary>The window was activated: reload the directory lists whose last load failed.</summary>
+    public Task RetryFailedListsOnReturnAsync()
+    {
+        return RunReloads(_failedLists.Returned());
+    }
+
+    /// <summary>The network status changed: reload failed directory lists when it came back.</summary>
+    public Task RetryFailedListsOnNetworkAsync(bool connected)
+    {
+        return RunReloads(_failedLists.NetworkChanged(connected));
+    }
+
+    private Task RunReloads(IReadOnlyList<Func<Task>> reloads)
+    {
+        return reloads.Count == 0 || Volatile.Read(ref _disposed) != 0
+            ? Task.CompletedTask
+            : Task.WhenAll(reloads.Select(reload => reload()));
     }
 
     private async Task ToggleFavoriteCoreAsync(RadioStation station)
