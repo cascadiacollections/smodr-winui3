@@ -68,7 +68,9 @@ public sealed class RadioStreamPrewarmer(
             var station = stations.Take(8).FirstOrDefault(station =>
                 !station.Id.StartsWith("shoutcast:", StringComparison.Ordinal)
                 && Uri.TryCreate(station.StreamUrl, UriKind.Absolute, out var uri)
-                && uri.Scheme is "http" or "https" && uri.UserInfo.Length == 0 && !uri.IsLoopback);
+                && uri.Scheme is "http" or "https" && uri.UserInfo.Length == 0 && !uri.IsLoopback
+                // A playlist is read when the station plays; Media Foundation cannot open one.
+                && StreamPlaylists.KindOf(uri) != StreamUrlKind.Playlist);
             if (station is null)
             {
                 return;

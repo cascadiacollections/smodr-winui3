@@ -38,10 +38,11 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
     private bool _systemSuspended;
 
     public AudioService(IcyTrackMonitor trackMonitor, RadioPlaybackPreferences? preferences = null,
-        RadioStreamPrewarmer? prewarmer = null)
+        RadioStreamPrewarmer? prewarmer = null, PlaylistResolver? playlists = null)
     {
         _preferences = preferences;
         _prewarmer = prewarmer;
+        _playlists = playlists;
         _engines = new RadioAudioEngineCoordinator(RunOnPlayerThread);
         _engines.StateChanged += Engine_StateChanged;
         _engines.Completed += Engine_Completed;
@@ -91,6 +92,7 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
         _trackMonitor.TrackInvalidated -= TrackMonitor_TrackInvalidated;
         _trackMonitor.Dispose();
         _recovery.Dispose();
+        CancelPlaylistRead();
         try
         {
             if (SystemPlayer is not null)
@@ -139,7 +141,8 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
         }
 
         ReleasePlayer();
-        _recovery.Begin();
+        ForgetStreams();
+        var epoch = _recovery.Begin();
         _radioEnded = false;
         CurrentStation = station;
         _currentArtworkUri = ParseArtworkUri(station.ArtworkUrl);
@@ -154,7 +157,7 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
                 return Task.CompletedTask;
             }
 
-            StartRadioSource(station, streamUri);
+            StartStation(station, streamUri, epoch);
         }
         catch
         {
@@ -192,11 +195,11 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
 
             if (_radioEnded || _dsp is not null || SystemPlayer?.Source is null || preset != RadioEqualizerPreset.Off)
             {
-                _recovery.Begin();
+                var epoch = _recovery.Begin(ResumeCandidates());
                 _radioEnded = false;
                 try
                 {
-                    StartRadioSource(station, new Uri(station.StreamUrl));
+                    StartStation(station, new Uri(station.StreamUrl), epoch);
                 }
                 catch
                 {
@@ -218,6 +221,7 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
         _intentVersion++;
         _environmentPolicy.UserIntent(false);
         _prewarmer?.Clear();
+        CancelPlaylistRead();
         _dspStart?.Cancel();
         _engines.Pause();
         _trackMonitor.Stop();
@@ -340,6 +344,7 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
     private void ReleasePlayer()
     {
         _sourceVersion++;
+        CancelPlaylistRead();
         StopMediaProgressTimer();
         ReleaseDsp();
         _trackMonitor.Stop();
@@ -372,7 +377,11 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
         // A fresh player gives each stream its own event source. Late callbacks
         // from a retired stream cannot be attributed to a different station.
         var preset = _preferences?.Current.Equalizer ?? RadioEqualizerPreset.Off;
-        using var prepared = preset == RadioEqualizerPreset.Off ? _prewarmer?.Take(station) : null;
+        // A source prepared at launch is for the station's own URL, never a playlist entry.
+        using var prepared = preset == RadioEqualizerPreset.Off
+                             && string.Equals(streamUri.OriginalString, station.StreamUrl, StringComparison.Ordinal)
+            ? _prewarmer?.Take(station)
+            : null;
         CreatePlayer(prepared);
         if (preset != RadioEqualizerPreset.Off)
         {
@@ -554,7 +563,7 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
                     _recovery.Playing();
                     if (CurrentStation is { } station)
                     {
-                        _trackMonitor.Start(station);
+                        OnStreamPlaying(station);
                     }
 
                     break;
@@ -574,8 +583,13 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
         RuntimeDiagnostics.Counters.Increment(RuntimeCounter.NativeMediaFailed);
         AppDiagnostics.Record("station.engine-failed",
             new InvalidOperationException(_engines.Current?.Kind.ToString()));
-        if (CurrentStation is not null && _recovery.IsRequested)
+        if (CurrentStation is { } failedStation && _recovery.IsRequested)
         {
+            if (TryCheckForPlaylist(failedStation, args))
+            {
+                return;
+            }
+
             if (_dsp is not null)
             {
                 PublishDspState(MediaPlaybackState.Buffering);
@@ -765,7 +779,8 @@ public partial class AudioService : IRadioPlayer, IDisposable, IAsyncDisposable
 
             try
             {
-                StartRadioSource(station, new Uri(station.StreamUrl));
+                // A playlist that could not be reached is read again, rather than replaying its own URL.
+                StartStation(station, new Uri(station.StreamUrl), epoch, _streams is { IsProvisional: true });
                 PlaybackStateChanged?.Invoke(this, MediaPlaybackState.Buffering);
             }
             catch (Exception exception)

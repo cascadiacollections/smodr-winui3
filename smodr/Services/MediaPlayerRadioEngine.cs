@@ -121,10 +121,12 @@ internal sealed class MediaPlayerRadioEngine : IRadioAudioEngine
 
     private void MediaFailed(MediaPlayer sender, MediaPlayerFailedEventArgs args)
     {
-        // Do not propagate native error messages that can contain station URLs.
+        // Do not propagate native error messages that can contain station URLs. A source that
+        // opened but could not be decoded may be a playlist served under a plain name.
         if (Volatile.Read(ref _disposed) == 0)
         {
-            Failed?.Invoke(this, EventArgs.Empty);
+            Failed?.Invoke(this, new RadioEngineFailedEventArgs(args.Error is MediaPlayerError.SourceNotSupported
+                or MediaPlayerError.DecodingError or MediaPlayerError.Unknown));
         }
     }
 }

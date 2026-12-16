@@ -14,6 +14,7 @@
     <Compile Include="../smodr/Services/PlaybackEnvironmentPolicy.cs" Link="Runtime/PlaybackEnvironmentPolicy.cs" />
     <Compile Include="../smodr.Tests/Services/PlaybackEnvironmentPolicyTests.cs" Link="Runtime/PlaybackEnvironmentPolicyTests.cs" />
     <Compile Include="../smodr.Tests/Services/LiveRadioRecoveryDeterministicTests.cs" Link="Runtime/LiveRadioRecoveryDeterministicTests.cs" />
+    <Compile Include="../smodr.Tests/Services/LiveRadioRecoveryFallOverTests.cs" Link="Runtime/LiveRadioRecoveryFallOverTests.cs" />
     <Compile Include="../smodr.RadioCore/Services/PlaybackSleepTimer.cs" Link="Runtime/PlaybackSleepTimer.cs" />
     <Compile Include="../smodr.Tests/Services/PlaybackSleepTimerSuspendTests.cs" Link="Runtime/PlaybackSleepTimerSuspendTests.cs" />
     <PackageReference Include="MSTest" />
@@ -43,6 +44,12 @@
     <Compile Include="../smodr.Tests/Fixtures/ControlledHttpBody.cs" Link="Fixtures/ControlledHttpBody.cs" />
     <Compile Include="../smodr.Tests/Fixtures/PersistenceFixture.cs" Link="Fixtures/PersistenceFixture.cs" />
     <Compile Include="../smodr.Tests/Services/PersistenceFormatTests.cs" Link="Services/PersistenceFormatTests.cs" />
+    <Compile Include="../smodr.Tests/Fixtures/PlaylistFixture.cs" Link="Fixtures/PlaylistFixture.cs" />
+    <Compile Include="../smodr.Tests/Services/StreamPlaylistsTests.cs" Link="Services/StreamPlaylistsTests.cs" />
+    <Compile Include="../smodr.Tests/Services/StreamPlaylistsPropertyTests.cs" Link="Services/StreamPlaylistsPropertyTests.cs" />
+    <Compile Include="../smodr.Tests/Services/PlaylistResolverTests.cs" Link="Services/PlaylistResolverTests.cs" />
+    <Compile Include="../smodr.Tests/Services/HttpPlaylistSourceTests.cs" Link="Services/HttpPlaylistSourceTests.cs" />
+    <None Include="../smodr.Tests/Fixtures/Playlists/*.pls;../smodr.Tests/Fixtures/Playlists/*.m3u;../smodr.Tests/Fixtures/Playlists/*.m3u8;../smodr.Tests/Fixtures/Playlists/*.xspf;../smodr.Tests/Fixtures/Playlists/*.asx" LinkBase="Fixtures/Playlists" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../smodr.Tests/Fixtures/Persistence/*.json" LinkBase="Fixtures/Persistence" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -7,7 +7,7 @@
 | Cascadia.RadioBrowser | Wire models, typed filters/pages/rankings, UUID/URL lookup, country-code/language/tag/codec facets, explicit clicks/votes, DNS mirrors, bounded JSON transport | BCL only |
 | Cascadia.Radio | Existing domain models, lifecycle tracking, atomic IO, aggregate counters, host-configured diagnostics | BCL only |
 | Cascadia.Radio.Metadata | ICY decoding/parsing, continuous reader and monitor, HLS ID3 parsing | Cascadia.Radio |
-| Cascadia.Radio.Services | Optional album lookup, artwork caches/loaders, favorites/recents, listening history, directory snapshots | Cascadia.Radio and Metadata |
+| Cascadia.Radio.Services | Optional album lookup, artwork caches/loaders, favorites/recents, listening history, directory snapshots, playlist station URLs | Cascadia.Radio and Metadata |
 | smodr.RadioCore | App compatibility adapters, privacy/preferences, SHOUTcast and playback policy | Reusable libraries |
 
 The four libraries target stable .NET 10, not preview runtimes. Windows app/engine/UI remain .NET 11 RC. All four set IsTrimmable/IsAotCompatible and build clean under the trim/AOT analyzers. Persistence (library, history, directory snapshots, exports, diagnostics) and RadioCore preferences use source-generated JSON contexts; checked-in fixtures in smodr.Tests/Fixtures/Persistence pin the existing on-disk formats.
@@ -27,6 +27,8 @@ Read responses have a 2 MiB ceiling, 1,000 scanned rows, at most 100 returned st
 DNS discovery coalesces refreshes, filters official HTTPS mirror roots, caches for six hours, randomizes each returned snapshot and retains known mirrors during outages. Failed refresh backs off one minute; the official aggregate hostname is the first-launch fallback. A wall clock set back counts as stale, so it cannot keep a cached list fresh for the length of the jump. One canceled waiter does not cancel discovery for others.
 
 Search/rank/tag/UUID/URL reads never report a click. RegisterClickAsync and VoteAsync require explicit caller action and consent. They use one mirror, with no SDK retries or failover. Injected HTTP retry/redirect handlers remain the host's responsibility. **App compatibility adapter retains its previous best-effort mirror failover for reports; ambiguous failures can duplicate reports.** Neither layer promises exactly-once delivery.
+
+Playlist station URLs (`PlaylistResolver`, `HttpPlaylistSource`, `StreamPlaylists`, `PlaylistParsers`, `StreamCandidates`) follow the rules the Android, iOS and browser clients share: PLS, M3U, XSPF and ASX read with linear scans and no XML parser, http(s) entries with a host and no credentials, relative entries resolved against the final URL after redirects, HLS never read as a plain list, nesting two levels deep, five entries tried, a 64 KiB body cap and one 10-second deadline for the whole read. The host supplies the HTTP client and so its redirect and cookie policy.
 
 Not every administrative Radio Browser endpoint is implemented: station edits, checks, change feeds and server administration remain out of scope. This is an independent MIT implementation, not code copied from RadioBrowser.NET and not a drop-in replacement.
 
