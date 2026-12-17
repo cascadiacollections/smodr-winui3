@@ -213,6 +213,13 @@ public sealed class FavoritesTransferTests
     [DataRow("{\"id\":\"a\",\"name\":\"Script\",\"streamURL\":\"javascript:alert(1)\"}")]
     [DataRow("{\"id\":\"a\",\"name\":\"Creds\",\"streamURL\":\"https://user:pass@stream.example/a\"}")]
     [DataRow("{\"id\":\"a\",\"name\":\"Relative\",\"streamURL\":\"/live\"}")]
+    // The rest of the shoutkit#329 rule: http or https with a host, nothing else.
+    [DataRow("{\"id\":\"a\",\"name\":\"Data\",\"streamURL\":\"data:audio/mpeg;base64,AAAA\"}")]
+    [DataRow("{\"id\":\"a\",\"name\":\"Hostless\",\"streamURL\":\"http:///stream\"}")]
+    [DataRow("{\"id\":\"a\",\"name\":\"Hostless TLS\",\"streamURL\":\"https:///stream\"}")]
+    [DataRow("{\"id\":\"a\",\"name\":\"FTP\",\"streamURL\":\"ftp://stream.example/a\"}")]
+    [DataRow("{\"id\":\"a\",\"name\":\"No scheme\",\"streamURL\":\"//stream.example/a\"}")]
+    [DataRow("{\"id\":\"a\",\"name\":\"UNC\",\"streamURL\":\"\\\\\\\\server\\\\share\\\\a.mp3\"}")]
     [DataRow("{\"id\":7,\"name\":\"Typed\",\"streamURL\":\"https://stream.example/a\"}")]
     [DataRow("{\"id\":\"a\",\"name\":\"Bad index\",\"streamURL\":\"https://stream.example/a\",\"sortIndex\":\"1\"}")]
     [DataRow("{\"id\":\"a\",\"name\":\"Bad bitrate\",\"streamURL\":\"https://stream.example/a\",\"bitrate\":1.5}")]
@@ -288,6 +295,29 @@ public sealed class FavoritesTransferTests
         Assert.AreEqual(string.Empty, station.CountryCode);
         Assert.AreEqual(0, station.Bitrate);
         Assert.AreEqual(string.Empty, station.Tags);
+    }
+
+    [TestMethod]
+    [DataRow("javascript:alert(1)")]
+    [DataRow("data:image/svg+xml,<svg onload=alert(1)>")]
+    [DataRow("file:///C:/Windows/win.ini")]
+    [DataRow("https:///art.png")]
+    [DataRow("https://user:pass@art.example/a.png")]
+    [DataRow("ms-appx:///Assets/logo.png")]
+    public void UnsafeArtworkIsDroppedAndTheFavoriteKept(string artwork)
+    {
+        var entry = JsonSerializer.Serialize(new Dictionary<string, string>
+        {
+            ["id"] = "a",
+            ["name"] = "Art",
+            ["streamURL"] = "https://stream.example/a",
+            ["artworkURL"] = artwork
+        });
+
+        var station = Preview(Backup(entry), []).StationsToAdd.Single();
+
+        Assert.AreEqual(string.Empty, station.ArtworkUrl);
+        Assert.AreEqual("https://stream.example/a", station.StreamUrl);
     }
 
     [TestMethod]
