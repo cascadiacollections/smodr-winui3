@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <WindowsAppSdkVersion Condition="'$(WindowsAppSdkVersion)' == ''">2.7.0</WindowsAppSdkVersion>
+    <WindowsAppSdkVersion Condition="'$(WindowsAppSdkVersion)' == ''">2.7.2</WindowsAppSdkVersion>
     <WinUiToolkitVersion Condition="'$(WinUiToolkitVersion)' == ''">8.3.261203</WinUiToolkitVersion>
   </PropertyGroup>
   <ItemGroup>
@@ -10,10 +10,10 @@
     <PackageVersion Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="$(WinUiToolkitVersion)" />
     <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="$(WindowsAppSdkVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="MSTest" Version="4.5.3" />
