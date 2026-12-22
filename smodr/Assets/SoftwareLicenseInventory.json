@@ -125,314 +125,314 @@
     },
     {
       "Id": "Microsoft.Extensions.AmbientMetadata.Application",
-      "Version": "11.0.1",
-      "ContentHash": "tm28s2ODWZ6RdysP06NI3B23DUY5OfHG35ihMHxVAO3hywZAczDVjrkYMfBY//J4HQqfDHS5op84BhnF7ROseQ==",
+      "Version": "11.1.0",
+      "ContentHash": "B1SOsjgqDmfUDdR17zncHrMdoMronwrp0gA1/T3YwCEkCI9lLqmb6Q8J5I3PVkdmwineo8upIN1b/GQZmFQGFw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.AmbientMetadata.Application/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.AmbientMetadata.Application/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "c3d684c35693ffbe51df85e024eeae817bca5dd52ede56d92efb6c90e2596c9c"
+      "MetadataSha256": "dffdda6bc7a65f4154fe1e7698a442351a9c6bd8875c1e9b0e151c75493e19b9"
     },
     {
       "Id": "Microsoft.Extensions.Compliance.Abstractions",
-      "Version": "11.0.1",
-      "ContentHash": "DUwdXgIxJKH9zBNg/SUBqOX0FpXCq7w80CIzrr0Jcw5tBXS926AtCcidoAsEHq5e/c6KQ8rWhSt7NxFxak8N/Q==",
+      "Version": "11.1.0",
+      "ContentHash": "7dwf+1jIu8UhUDTfalHKus+s2X6Vt1aA/3SrGTaKsk1ArGWXOMgCld4tIjr2Sn2iJm/8QQX4ytQQotxx7mk8Sg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Compliance.Abstractions/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Compliance.Abstractions/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "be3e028628527b39450c9429396beea18a2ccd2bfafe53fa439f71c746c0abf9"
+      "MetadataSha256": "3db92f04e8b4c97cfc3b53be8bb08b758d1951241b6f0603459750812961e4c7"
     },
     {
       "Id": "Microsoft.Extensions.Compliance.Redaction",
-      "Version": "11.0.1",
-      "ContentHash": "2rwe98yZEn4+aXjAg5DdcROMg6m2w3tejf/mRk4/fBCHKM2EWCaFTmbHLtz1BfyBxMY00/08XFoN0wzWYNiSiQ==",
+      "Version": "11.1.0",
+      "ContentHash": "TMBdIPl82B2p68k2tXsl28fKirB/lmmw7IfP0b+03xV2FDJg+z2Wj32FB4QIBdST11O05hb8iN0ZwsLEWyx+sA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Compliance.Redaction/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Compliance.Redaction/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "857d7fb73510d3ff3e83cd34b09caa8d2e3d4b9489f6381c315b33bd56966ba6"
+      "MetadataSha256": "59db160daa5a56f228e7a243d083e7f84fdf9f7f0caf454bf57d2faca9f84ea2"
     },
     {
       "Id": "Microsoft.Extensions.Configuration.Binder",
-      "Version": "11.0.0",
-      "ContentHash": "3eoaKF4Stat1PSN+KFwqmy04sM9DwGuHM1o1lHwuNFM/TqwQ+PCIvaQHS4lcT3kJl5rwvDK4w/rIlR0wc024eQ==",
+      "Version": "11.0.1",
+      "ContentHash": "H3EzAXLouOgHWykxMOhZso9g4+VR1nn/Wut0xzNerVdNDtaypiIFw6lCV+mChstHLv09LMvrtAV93VRRj2HPSw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Binder/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Binder/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "52f11880ce304ec24548d538d67f01c6cfb9e8e2a36fdeff26be208dcb4781f1"
+      "MetadataSha256": "c443789fad28d44458680429159c650529aae05f62c6735f7a9198e3bb46f981"
     },
     {
       "Id": "Microsoft.Extensions.Configuration",
-      "Version": "11.0.0",
-      "ContentHash": "VQS/GkFU9oLQmXZv0AR/zluF0YAbEAoUQ5aYMqcRc2TWeKa6m2AjInAOnDhCcoWI5a6LQUCzTcl8B3DZZaPZLg==",
+      "Version": "11.0.1",
+      "ContentHash": "/VjBdcu01co8cRUu3MUcuqMSSXQzE03eP1r4awWVvMnuF9e8JLcEz+80NowgNtYXH4tkXM8Iqsa4onUueQq/DA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "345e59d485e066ad434afd4e2323cd4918398c3219fe048ab82a64177553d189"
+      "MetadataSha256": "0688fbfc23ea64a31f315e2a582820f113ef9abceeb8d5d7a32b2a0e7c99d98d"
     },
     {
       "Id": "Microsoft.Extensions.DependencyInjection.AutoActivation",
-      "Version": "11.0.1",
-      "ContentHash": "OuVIF5TmsfonN2Fqmi2zlUtbFQNqQiflhgo/rh64ptrqYrB4wZLwKbXr/HzrQXMf+h3jIbWrjIdJFspGqcvuuQ==",
+      "Version": "11.1.0",
+      "ContentHash": "snnCfxbbmfJPPk3pyhaLNkjQKyaZCf8d8QC4gkJpPr4aOmh/9uHqS6SSCvFcbzzpm+O+iAwcy82/91eyeVbBwQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.AutoActivation/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "cae2e6503fbbc971b945c3b00f8cb0d66dfef5c23ed6b5ba0aff1a66af7df6f8"
+      "MetadataSha256": "9c7ef6fbd69ef0c4e859429ed4162ec6f64938ced7f5b5268d8c626ac5f0ce50"
     },
     {
       "Id": "Microsoft.Extensions.DependencyInjection",
-      "Version": "11.0.0",
-      "ContentHash": "KygQMITBDDPXw7+AAgdwQvVAaTXuDsc1iCAuvhO73ERxKX+d92cdbgZmpoYF7DIUq2hfs/yO2KD87uIreRy3MA==",
+      "Version": "11.0.1",
+      "ContentHash": "jP60yZEsYAVbGHSGHF8oi/QBdDo+X1D0iH21/19Wv5BcUxhCILwjNS3qMAn+IDLiAceN9wXCvBx1VWUaT6Z4YQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "250f2fe8863731322bf4f9297b19cae400ea54aa1a4bcee5a58bae1def1ee712"
+      "MetadataSha256": "1f2f5c7818e719ce79912cb4670c9970359f036f8099843041e8815fe79b7d40"
     },
     {
       "Id": "Microsoft.Extensions.Diagnostics.ExceptionSummarization",
-      "Version": "11.0.1",
-      "ContentHash": "mqqpmAFNRLa4cozN3RvT/T81k4aarwMc8xb8VVQgLqUE7AAoN/WWayZAvP+4hy9+KujP3dfn3taU06fZJPIbgA==",
+      "Version": "11.1.0",
+      "ContentHash": "6E2nXUjeEE90Q4LqXcFJydB84bCBld0Agef7eWQGp9uJW2qW5gxwSU7zGlYilOSeaW6VRUB/a0G18BhAIMBFQA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "227348f33179e0184629f8c820107e9332001467c9aa97301b2d9fd57eb9b6f0"
+      "MetadataSha256": "c9bdd4e8f8f51083c0f7cbb18e2a43f98042f5b1b27edbd99524b1baf047843c"
     },
     {
       "Id": "Microsoft.Extensions.Diagnostics",
-      "Version": "11.0.0",
-      "ContentHash": "tX8piU+KbYHXIf5F70leczIWwtTkPKhyjRqjbo6D2uTA1PwrhcMD+Ls7rzqSMkx1U3osyrD4/kCrZeF13Lkgnw==",
+      "Version": "11.0.1",
+      "ContentHash": "Il0fR2QKoHk06YPID/TXaAeEl4G47tENOjYaDQjeqHnIn2msZlB+G6rmskrCUCVgVy2ip75M7KhWfd36hUgDFg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "abc14380ca594d7151223fae0837dd1ca2368b7fc681c28a179c07e54023cd1a"
+      "MetadataSha256": "064909f27d0fc18f4f9e72b92b8a3e536f9075d516cc730ae8809421f85065ba"
     },
     {
       "Id": "Microsoft.Extensions.Http.Diagnostics",
-      "Version": "11.0.1",
-      "ContentHash": "mKHY0oFYL3fkAOhBNi2LqWPuEdUJ+HiF28KKUwBkQG2sgXAUdFDDqvJAfu2PcYgtAwsAtl58zuk4SElpPzbCvA==",
+      "Version": "11.1.0",
+      "ContentHash": "LD5WE/vKCthno8R/CYTaNwdZEGNJAOygQtyVpwa3Zg8GkYuCreonVphFVDff3yxRdR7kMOg53PocFQG+KSH4bw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Http.Diagnostics/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Http.Diagnostics/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "d237d6ef5dd96a92542b4e789529271648a3b29505a6509dcad876ca5a302a74"
+      "MetadataSha256": "a6622c4f6899ab2efd370030f2a42d140ac0c9d232046b5d680f29999bfdc08c"
     },
     {
       "Id": "Microsoft.Extensions.Http.Resilience",
-      "Version": "11.0.1",
-      "ContentHash": "5VawCrg+VgVT2hNurSSEWUnq0pvNoH+Zt82s5Wpl/8jdnmU8DpRlr+M3DcdtVgeBG7mRyk3GtSRbf8PB/HrL3w==",
+      "Version": "11.1.0",
+      "ContentHash": "YUiWYdv039kKPqCg2fT7GLvZyMomgTREdlNCALK+Bqh0jlvioLqVqmqgZ4IVk/mE2bMCO5kdgRRiK0u8DeA7Gg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Http.Resilience/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Http.Resilience/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "0bd3f7fb742fa58e200476ba220a0c2d2c3e5abeaa62d8c3a5732798c2e06abe"
+      "MetadataSha256": "032aa478ac3437627feec0863e4447f3506d9db2cf2d2c49ebadd4cee4ce4745"
     },
     {
       "Id": "Microsoft.Extensions.Http",
-      "Version": "11.0.0",
-      "ContentHash": "Pa5xJYtE5weFzv8sRwei1yvqCc05PareJABDtUSigzyj0xmrnG7ZU5VBy0hf5tgh7HN3/psGiOQouw5PLaQD8w==",
+      "Version": "11.0.1",
+      "ContentHash": "SMPPdEXL6vrJIsnK7ZJ2y86MFAWidiUKvEFv12s9YrcYoHtPg+nx9Ud12WUSfsOMPGY778D9hxjsGoX0KKbrig==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Http/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Http/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "77ed183902db1235e81da2684c836ae6005ec639dd633dbb842844d94259d8c4"
+      "MetadataSha256": "37456b7ef2d1d8aab2a63217b476987c76374fe59f70ad23ec668c6af5414e57"
     },
     {
       "Id": "Microsoft.Extensions.Logging.Configuration",
-      "Version": "11.0.0",
-      "ContentHash": "zI04chEUw5Z14Jtfq4gWq/D3nnvWTqu1RMhdEMQb+gyRmMMNmeaBGL6kKvSNJ/C+lbsvhThKzYBjzdmhGn4rHg==",
+      "Version": "11.0.1",
+      "ContentHash": "j4vIvA1ijmZQuKqh+iANYfc2aXIU+4p9XObsDnY3Ooy0TejW5abfPGG+a5zP6jgYFi4gKsrc1vCOZgyC+YEaAg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Configuration/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Configuration/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "b5b9182d744a9afe78e6acc88fc00793a1be9ec5f258177050ade5eff6244eb9"
+      "MetadataSha256": "6d56027fed1362da246ed10d0bc1abff0e693dc142abf9e19108c0a097744dd8"
     },
     {
       "Id": "Microsoft.Extensions.Logging",
-      "Version": "11.0.0",
-      "ContentHash": "zsse8MOgo0bj2KAEsSkg9WtNAfZbHbTlGeqfhy5PGozomM3zQM0XzumSQzQ0451IWNSJWLqYaSIQEpCi2j1sCA==",
+      "Version": "11.0.1",
+      "ContentHash": "nhyQtnOfPUumnAzPRRHLUFh9IbKMdjpFnJNVxwTA3k8Z8jgMMb7eUGPNyQgwDwMop+UQUPyuo1D7au4hZYqrPQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Logging/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Logging/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "539cb6d9e3b7976fe12afc3afa35cf158d6b6bf19a660b5586ea12e31aa04802"
+      "MetadataSha256": "a2ac1a2ffdb71ce86b3f5f9d5c0ac2494f087e60a1f831169b7528c93a931804"
     },
     {
       "Id": "Microsoft.Extensions.ObjectPool",
-      "Version": "11.0.0",
-      "ContentHash": "RdBrj+XP4290tK/fegTdMQQkHLflX6ir2NagnjOGbi8T4QF+Vsz8To11xp2zy6sjp7eQVv/XXYGH2hZ43FED/w==",
+      "Version": "11.0.1",
+      "ContentHash": "6ruj+aEpMjIABqhZ4gBZswbEDIVy7pFzFiVekEt0X1nhujD1AL8BGjm9I2XIO+BDn5ZX8/OzSAZu8Dh7s5JuCg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.ObjectPool/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.ObjectPool/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
           "Sha256": "fbf3e414f381044d7d9b9150b6c6b0bfeb73924fa14221e528a1fb2155623281"
         }
       ],
-      "MetadataSha256": "f472c45a21345f5adeab1ba47cd811288d27ceec3dcab8c469cad6d8dbde5cb2"
+      "MetadataSha256": "25ba5f995610f1508fc83dd69091b4264ea92e388480c3d6dea155664a836028"
     },
     {
       "Id": "Microsoft.Extensions.Options.ConfigurationExtensions",
-      "Version": "11.0.0",
-      "ContentHash": "s4JrxDPwxk8pE6LFVj+M5TrDHxOVIoCnQBy5lexs5uAYeggPYwAc/pSDNgVuZN14pCmZGCInygI/2ylCdLYShw==",
+      "Version": "11.0.1",
+      "ContentHash": "lUDBVPCPaLANlCJ9HUk/NuifUgzLMF/OpJTnrrY3Dzp4xBZXRKjBDYgEIzdLeFzLtSLdnH/9GK886WdkuZ1HqA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Options.ConfigurationExtensions/11.0.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Options.ConfigurationExtensions/11.0.1",
       "NoticeFiles": [
         {
           "File": "THIRD-PARTY-NOTICES.TXT",
-          "Sha256": "a9a59db1b6a6f783b128460aeafc6e5e83ce782da40a05c3f67742496a255f05"
+          "Sha256": "a24a85b4030816b0159a2d2708f603e93fc11f4a742644caa8e7cf064c887f2c"
         }
       ],
-      "MetadataSha256": "b1f8c1efaf9cafc747d53460a2d939bee10b72d2c141440c5e0134ac9b5cde67"
+      "MetadataSha256": "480338cbecb89638445fb8aaaf56bd82f5fe122214520b81e98118371db0c059"
     },
     {
       "Id": "Microsoft.Extensions.Resilience",
-      "Version": "11.0.1",
-      "ContentHash": "xgKof6iwAByZNrxWOa7Drk4A953L7U2HleTmx7EXE2Vf6j1crp4RsvNlIVsJMtHKf3ftGKd9gOhR3xES9vxUgg==",
+      "Version": "11.1.0",
+      "ContentHash": "x1cqPwlNmskapJbukwyVissA/RlNU/34pv2JwRpVRHUnmYXOsmd8SKF0Dz5Nl9mRehvP1hQcQjQlf4qCPAkIcA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Resilience/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Resilience/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "278e1cd2e8878271b186edc6600227ae4c5df5ed31b90255d3383a11665a1cba"
+      "MetadataSha256": "a4716ed09e35675bcf0008e2d5af724f1b4d7017c028849753ab8d0baca5c86f"
     },
     {
       "Id": "Microsoft.Extensions.Telemetry.Abstractions",
-      "Version": "11.0.1",
-      "ContentHash": "qINZz4G01Wxumqd0hLr6YdzPa3s7jexQWN28EenaiJQnmKdsR9FnBaKENdRRElLc+A5bJKQ+jYw/WHG4ZpIyAg==",
+      "Version": "11.1.0",
+      "ContentHash": "7DNtZVxihWDdqE8pXrD1T/lZ5o49rv1u12wdD+Jv/PIRDfE5nA6UCFk6PUwH2/gdZAv3QIciSZEI/PTEwBxZxQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Telemetry.Abstractions/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Telemetry.Abstractions/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "20b619a4aec6803ad73e6fe0af47ece3c7c8ab8d758a6b39b35d88997e87223d"
+      "MetadataSha256": "f20204b74a44d2c6595a4662604c1090e6c37590c1036ee93109052a87a0ee00"
     },
     {
       "Id": "Microsoft.Extensions.Telemetry",
-      "Version": "11.0.1",
-      "ContentHash": "9uuA8entTC9m00m59h6CACSt4IQh9KknB+hPvCteXUTiG67lqJ8BI65fEUJSPSfT3ZDDi01Zg2aY5kRUvD4HPw==",
+      "Version": "11.1.0",
+      "ContentHash": "bkoAv0zahmF18r8xNStTf3TI4UmNFvaQvUZ1IDVITp7yDj0fY36mB1LT+Nr/YoXUpZB+/lS73gg1fNj+BxxxEg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Telemetry/11.0.1",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Extensions.Telemetry/11.1.0",
       "NoticeFiles": [],
-      "MetadataSha256": "5c5e3df538e411b809856f95912ad4d05bf6cb61f9c72d0917c8d59728781a48"
+      "MetadataSha256": "2e743595c2d61aeab215f5e6356eb25124026bcf304acf15eb151c99b8f707ba"
     },
     {
       "Id": "Microsoft.NETCore.App.Runtime.win-arm64",
@@ -505,15 +505,15 @@
     },
     {
       "Id": "Microsoft.Windows.AI.MachineLearning",
-      "Version": "2.5.96",
-      "ContentHash": "nEigqZy0jJu0G0qTcqjOXJ1LtooPJvHt+w3NxrSInAmIYHiMqtUX9oRIVBllqZWR2omOYrwYRfMmvaYpgP3U0A==",
+      "Version": "2.5.103",
+      "ContentHash": "RgkGZ7jSxZCtg72QmOAWypGdChHKB3rIv+lMwORhoxrrlZWkYoO3EkY2msCDq9u31kkWfdZ8I4TygYV+X48wwg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.96",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.103",
       "NoticeFiles": [
         {
           "File": "license.txt",
@@ -524,7 +524,7 @@
           "Sha256": "c4fcfa1b48ff5d5b8b269a7d016e491c029d737f362e4d402947cf2514008e5d"
         }
       ],
-      "MetadataSha256": "6484a6a2368545fc27225a3ab401068ec0b4a04ed623abfa864019cc037ba231"
+      "MetadataSha256": "14afb39d99ee0c9347c8260a1eddea86e5d6364da63e844a293fb414eeac3d06"
     },
     {
       "Id": "Microsoft.Windows.SDK.BuildTools.MSIX",
@@ -565,34 +565,34 @@
     },
     {
       "Id": "Microsoft.WindowsAppSDK.AI",
-      "Version": "2.7.0",
-      "ContentHash": "a40WYnCZdTsRcUvgtcHiAexbNvzEtTUYrRVPjFLmZVOIwqmlsLmyKZ4e9aaAdmKDh/MAIlLCQegIImYzT9RlIQ==",
+      "Version": "2.7.2",
+      "ContentHash": "PZui6EnJBhntWbU1ycEjW9+nbkKT2Q8fYRD8anpb5T7AV5kahKRZ239sbXKV9dJqGeaLveWkEnUzz1ajh0Jzkw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.AI/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.AI/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "d57ece3ec0746b460f9d00007d0300276a852613d6d1ebd2a1d075255e4ebe28"
         }
       ],
-      "MetadataSha256": "75285892820b7a6c1f56a849b1f8354d22cfecf24cbf6775c519f42c61455873"
+      "MetadataSha256": "c0cc70787997bb919b00dbfe70c3c8ae687ad84f5f18f172f89664dda7fe28a1"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Base",
-      "Version": "2.7.0",
-      "ContentHash": "pz1xzq2mady89xuPbpsLrgVuB0v+bLZp8T4MJQu8d3HSimrrPPghEJmE6rqxvhAlk62iVjPhMZ9rVnhomCPmHQ==",
+      "Version": "2.7.2",
+      "ContentHash": "ltXVvJ/8ewrkDuJmv3fxP2xFzFy0vi/nAIC3EWpj3nJq3EBa3hYzGbemoQ+aPeIsThSxKFGZyC41f7Ue4dlwZw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Base/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Base/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
@@ -603,95 +603,95 @@
           "Sha256": "0d58793a293c3b7cc61db9a94cdeb76d48c0442722bbed30a22105b57ed43599"
         }
       ],
-      "MetadataSha256": "ccefcf920cbd07ac83a39883a700963338922146bd3ff87da44004d9e249f599"
+      "MetadataSha256": "fc17f5ba9a9de07d9ed65de39218b0f245c5a801aec212fe6fffaef22d101f69"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.DWrite",
-      "Version": "2.7.0",
-      "ContentHash": "8p7Dq+KjbXBh29s/zbDmCauylblws9aF2px5T4q0wNDwiUaF5hKCyrPs3VU3ampO3kkZPSfn+FX0O0DAhLgnsg==",
+      "Version": "2.7.2",
+      "ContentHash": "8Yygq0sDPKMRESda0SBZ3DjDWV5NLcksVh80Z64jWS/woBYMzyzfnCcT1iqZYOuD0L6LWahgkJuSxTU38J/nJw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.DWrite/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.DWrite/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "d57ece3ec0746b460f9d00007d0300276a852613d6d1ebd2a1d075255e4ebe28"
         }
       ],
-      "MetadataSha256": "8d937e19a2b795778a0b6d9be30aa2ff05ca6f8d4e90ff5b282d4251fd5ba169"
+      "MetadataSha256": "4373f877cbdead8c72789226e79f0e7fa8d9e2b165f1b39a2d206eb0e08b9838"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Foundation",
-      "Version": "2.7.0",
-      "ContentHash": "20RAdyrhDL5i5T1kHaIWzDf8oDQ8SiKSCuAVje0Y4zFKLO/OSlxoTl2omjl43CEvEbRm7A+T6CxxfjUtj6rTjA==",
+      "Version": "2.7.2",
+      "ContentHash": "z650won19pptiQXR4qlYiCXmiDBMnVxPPEvp0HlOuYRAxZYX9LbjW0F+ZNbGNnNTwwWQIVNgIUj54rgHdDIq9A==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Foundation/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Foundation/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "d57ece3ec0746b460f9d00007d0300276a852613d6d1ebd2a1d075255e4ebe28"
         }
       ],
-      "MetadataSha256": "4d4bcf4b6df75783c55cebe7458976b9ecea15df3da1e24224b6cc17b743891a"
+      "MetadataSha256": "c084f397871fdd5f8e8f5ca922ef89c98363e0180c172c0946a28f9a307aa092"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.InteractiveExperiences",
-      "Version": "2.7.0",
-      "ContentHash": "J3RehOxm689NHJlmjAhCFmGZF6REyxU/gxFkKBJEeGxTLZ4uhTW3AG5oRH4QcA/zM5UUp8Al0wiqFYaBnqvvLw==",
+      "Version": "2.7.2",
+      "ContentHash": "x0S1gMmlseseHdSa3fGii7iBwnaCoDT1hrovdigqs5y4cRFnM/sP9uavQIg2ScNXTigAYWMV7pfoLg/6HpQ5zA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.InteractiveExperiences/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.InteractiveExperiences/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "d57ece3ec0746b460f9d00007d0300276a852613d6d1ebd2a1d075255e4ebe28"
         }
       ],
-      "MetadataSha256": "55d751221bdef2781d1c6d9d2ce3482a0fad09910bcf10edd1833095b614cfc7"
+      "MetadataSha256": "27752581e6f6ea67f6bb49d2947c8abcb4b6bf72ce9af01bae6e6d1db6dc3f3d"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.ML",
-      "Version": "2.7.0",
-      "ContentHash": "AMkBN9nIf+XjfKsEN1N2fLQxfY3q+wWTyH3nRqAJ22Gsy6euWJb+z0KKrmVEVjT+TFB9ZrX4yHQZe9xMTN0zTQ==",
+      "Version": "2.7.2",
+      "ContentHash": "c/WQN7EJ1rHXfLW9odm2uuiEneoSzZhL/h1EHyLqLRt4craBr49Zt5n1QBaPSx9ChI5vVpkBhD2E9ohFq40RjQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.ML/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.ML/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "4d9fcb1b261e3adfe3d4777a8f5cb3a8f29b1a56ca97192255b92ef0c75a7f49"
         }
       ],
-      "MetadataSha256": "721ca9db21453097839545c6502749157c093041d272cd519f989038669d9a02"
+      "MetadataSha256": "1448ecc52c163873ca5e5eec7dae0057aa04bc48c5a2894b5dd537bbbaa2cdd9"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Runtime",
-      "Version": "2.7.0",
-      "ContentHash": "YAC/DDVctNWUbV50GGdu2tll72J+TzsEXykzjjLndaNk+ylPgT4VmZBBWhxzkIGIfxzUlzyVcBeQImcKttoGCQ==",
+      "Version": "2.7.2",
+      "ContentHash": "tG5OZiGzpaOwnNVHEb9YKTV7Zehaok0zTRY0qIdoEn1v+ESa8+/zsbvA/lfD1Q5y6bs+3XyX0ELBN58IzU6xWQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
@@ -702,57 +702,57 @@
           "Sha256": "0d58793a293c3b7cc61db9a94cdeb76d48c0442722bbed30a22105b57ed43599"
         }
       ],
-      "MetadataSha256": "8dca822875a8d296a21a7c46da20504ea16faee53e027dbba7935d4018c84447"
+      "MetadataSha256": "262717a8f26fb754ff0034e80332e63328865a0337b57e225f601e48bfb4c6bb"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Search",
-      "Version": "2.7.0",
-      "ContentHash": "VKYN3PkIwuf2JZLh8tGc3tmDf29NrmqAJiNDlF86hJR2gOXgW07e9+3QfdRF+gka5hzCwBILfkZTlBChgxGGgw==",
+      "Version": "2.7.2",
+      "ContentHash": "fl3nYUcVRJ9JhyQ4ly1MRNjeMvwoHzEDdQp7rHrwxOvLdu7DKk8SiuLgzBqlQRS7im8IKm6Q+m4aCOfOCdQbCQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Search/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Search/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "d57ece3ec0746b460f9d00007d0300276a852613d6d1ebd2a1d075255e4ebe28"
         }
       ],
-      "MetadataSha256": "b2e6e8f01ef5cfcca818c55e8d9b81d97e7a7ca232a191a358778e21acfbefe9"
+      "MetadataSha256": "74f7c685b8942f229d1c443408fdb5cb18a85f654fe8a0fbcf2495f9b642342d"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Widgets",
-      "Version": "2.7.0",
-      "ContentHash": "7XJDJekeKnnJvY5PjGMdScgZh7u2XHPqLW/D4POocnkfCqKaSI2Cu2Q61v+jcIjfMuNb5dxVe3EnSQsyzfOOvQ==",
+      "Version": "2.7.2",
+      "ContentHash": "QpqV+pIAc5hhs+btK3YTCyDsWiJaTGE41jSIyxgJ4YGG1sZkEq6fewhCTqzWx4iNASyPXQjttlT/KpqAdhoP4g==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Widgets/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Widgets/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
           "Sha256": "d57ece3ec0746b460f9d00007d0300276a852613d6d1ebd2a1d075255e4ebe28"
         }
       ],
-      "MetadataSha256": "a603621fe2398532a2e237c5ccb58997f4a852ef68528a12694cd64074ea0063"
+      "MetadataSha256": "2a585304cd1378fe47809c15c6070021dbe5d696c32e38d9a3ab60aecc0662f3"
     },
     {
       "Id": "Microsoft.WindowsAppSDK.WinUI",
-      "Version": "2.7.0",
-      "ContentHash": "6Pit9KmeSKLpLlUUR8TSWIRdos4V8ilsz7eaOf8o9H2555lTBtQgQyQR4LjXf1EDcAe4EYocQ+YDipe0pbQrpA==",
+      "Version": "2.7.2",
+      "ContentHash": "wTQLN18Ft4Y8/l+DF7xFQ6JUwdszBu8EcLofYya3787/GaOjqWku7bxOmbTNWn+SVpUCFa+ZbAXgXc38C3E1GQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
@@ -767,19 +767,19 @@
           "Sha256": "31523fc2e8e089b04311eba6b55090868db431eb512567641d1bd6f8ad7e8912"
         }
       ],
-      "MetadataSha256": "c634a4c199850146f85283138a7ee56ea85ba280cdbf1494802f2898222cd9d2"
+      "MetadataSha256": "ea1dba1df816f593ea700c31a7f96c6e81481f845cb284658efae57a3ec3654c"
     },
     {
       "Id": "Microsoft.WindowsAppSDK",
-      "Version": "2.7.0",
-      "ContentHash": "Mak/KDVN/R3RVK1CVqixh9ervg2vahr7wihqlzJ7lAMVoC10/reCgpqyJGSEe2cKlPeqeF3+ECMJBcyKxmkVNA==",
+      "Version": "2.7.2",
+      "ContentHash": "EgwbHXCnimZNTVc66Byykccoiq4RFD7RD0FWI+eoKtWPeAFrVK5O4KP+H0kI+WkO9c/qbAXPBUrJsDXNAN9oIw==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft",
       "Copyright": "© Microsoft Corporation. All rights reserved.",
       "LicenseKind": "file",
       "License": "license.txt",
-      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.0",
+      "PackageUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2",
       "NoticeFiles": [
         {
           "File": "license.txt",
@@ -790,49 +790,64 @@
           "Sha256": "0d58793a293c3b7cc61db9a94cdeb76d48c0442722bbed30a22105b57ed43599"
         }
       ],
-      "MetadataSha256": "6e28efd70a0f0298f75e65067cb15bca289fbb2720608cb9af0f91bd9f5712fa"
+      "MetadataSha256": "f6939b57f258fa4d8023a20ee07299a17ca131df079e91afaee3cffcab66adbe"
     },
     {
       "Id": "Polly.Core",
-      "Version": "8.4.2",
-      "ContentHash": "BpE2I6HBYYA5tF0Vn4eoQOGYTYIK1BlF5EXVgkWGn3mqUUjbXAr13J6fZVbp7Q3epRR8yshacBMlsHMhpOiV3g==",
+      "Version": "8.7.0",
+      "ContentHash": "BS2t+nsBer16PIebCEPNBK5fgMisADQyRCd7K+BgkMWpFmSaiYE+rVVNpFhGRqUkJmNSLmw0uCNzHHWfgml28Q==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Michael Wolfenden, App vNext",
-      "Copyright": "Copyright (c) 2024, App vNext",
+      "Copyright": "Copyright (c) 2015-2026, App vNext",
       "LicenseKind": "expression",
       "License": "BSD-3-Clause",
-      "PackageUrl": "https://www.nuget.org/packages/Polly.Core/8.4.2",
-      "NoticeFiles": [],
-      "MetadataSha256": "305141161d054afeac351f0aeeb638ccea59917580a8dd3f88ce8f7980695109"
+      "PackageUrl": "https://www.nuget.org/packages/Polly.Core/8.7.0",
+      "NoticeFiles": [
+        {
+          "File": "LICENSE",
+          "Sha256": "f8d3fce22196fbab1d5d5c40adead1ba519b3e9ab83e25f8000584ec869d062e"
+        }
+      ],
+      "MetadataSha256": "1f803dbadaf1235ca2b0f03f222ad0cbbdd62210ebca81c4e8557a38e0b7ad30"
     },
     {
       "Id": "Polly.Extensions",
-      "Version": "8.4.2",
-      "ContentHash": "GZ9vRVmR0jV2JtZavt+pGUsQ1O1cuRKG7R7VOZI6ZDy9y6RNPvRvXK1tuS4ffUrv8L0FTea59oEuQzgS0R7zSA==",
+      "Version": "8.7.0",
+      "ContentHash": "qWLAolrrRkkmDRhQTWZRAxUWxoCmOvcTeFAb8DLEr/nroroq7zypWYvefX9W8h+gGIxRphB+DS0bXOohK8/rpA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Michael Wolfenden, App vNext",
-      "Copyright": "Copyright (c) 2024, App vNext",
+      "Copyright": "Copyright (c) 2015-2026, App vNext",
       "LicenseKind": "expression",
       "License": "BSD-3-Clause",
-      "PackageUrl": "https://www.nuget.org/packages/Polly.Extensions/8.4.2",
-      "NoticeFiles": [],
-      "MetadataSha256": "5b060710049df918e6ff0016cc463bdbaa5d482b1054fd35b02c25f98fb1d996"
+      "PackageUrl": "https://www.nuget.org/packages/Polly.Extensions/8.7.0",
+      "NoticeFiles": [
+        {
+          "File": "LICENSE",
+          "Sha256": "f8d3fce22196fbab1d5d5c40adead1ba519b3e9ab83e25f8000584ec869d062e"
+        }
+      ],
+      "MetadataSha256": "a4388940af8e608c61c096e385337c013b54b46588a761a9f2402d6abccceb71"
     },
     {
       "Id": "Polly.RateLimiting",
-      "Version": "8.4.2",
-      "ContentHash": "ehTImQ/eUyO07VYW2WvwSmU9rRH200SKJ/3jku9rOkyWE0A2JxNFmAVms8dSn49QLSjmjFRRSgfNyOgr/2PSmA==",
+      "Version": "8.7.0",
+      "ContentHash": "PjbRSHNc0nCKYW26tXRuvj6gNny4HJOa2MHm5cZocyULYaNoGXnl5Q8Q1qKZB25d82E95B5pFvL2Kz6Yjh27GA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Michael Wolfenden, App vNext",
-      "Copyright": "Copyright (c) 2024, App vNext",
+      "Copyright": "Copyright (c) 2015-2026, App vNext",
       "LicenseKind": "expression",
       "License": "BSD-3-Clause",
-      "PackageUrl": "https://www.nuget.org/packages/Polly.RateLimiting/8.4.2",
-      "NoticeFiles": [],
-      "MetadataSha256": "ee1f50d630c536eee36b067019e6319e336d4674623c3f2aeb3af1f57356fbc5"
+      "PackageUrl": "https://www.nuget.org/packages/Polly.RateLimiting/8.7.0",
+      "NoticeFiles": [
+        {
+          "File": "LICENSE",
+          "Sha256": "f8d3fce22196fbab1d5d5c40adead1ba519b3e9ab83e25f8000584ec869d062e"
+        }
+      ],
+      "MetadataSha256": "6db5a2930b4208cd508d1f470e822197ca78162ff0ad79189cd9113fcc303da8"
     },
     {
       "Id": "System.Numerics.Tensors",
