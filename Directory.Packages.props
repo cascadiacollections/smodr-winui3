@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <WindowsAppSdkVersion Condition="'$(WindowsAppSdkVersion)' == ''">2.7.2</WindowsAppSdkVersion>
-    <WinUiToolkitVersion Condition="'$(WinUiToolkitVersion)' == ''">8.3.261203</WinUiToolkitVersion>
+    <WinUiToolkitVersion Condition="'$(WinUiToolkitVersion)' == ''">8.3.261208</WinUiToolkitVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />

@@ -45,32 +45,32 @@ https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.2
 Notice: License.md -> SHA256 f08306705ce618d02880e2e3a456a48a8a1c167bd17bc5766a96a9bcb3e6b795
 Notice: ThirdPartyNotices.txt -> SHA256 79498b27081bbec29c504798c727761e0898963259fb7421ea587a758e803ed3
 
-CommunityToolkit.WinUI.Controls.SettingsControls 8.3.261203
+CommunityToolkit.WinUI.Controls.SettingsControls 8.3.261208
 Declared license (expression): MIT
 Authors: Microsoft.Toolkit
 (c) .NET Foundation and Contributors.  All rights reserved.
-https://www.nuget.org/packages/CommunityToolkit.WinUI.Controls.SettingsControls/8.3.261203
+https://www.nuget.org/packages/CommunityToolkit.WinUI.Controls.SettingsControls/8.3.261208
 Notice: License.md -> SHA256 b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02
 
-CommunityToolkit.WinUI.Extensions 8.3.261203
+CommunityToolkit.WinUI.Extensions 8.3.261208
 Declared license (expression): MIT
 Authors: Microsoft.Toolkit
 (c) .NET Foundation and Contributors.  All rights reserved.
-https://www.nuget.org/packages/CommunityToolkit.WinUI.Extensions/8.3.261203
+https://www.nuget.org/packages/CommunityToolkit.WinUI.Extensions/8.3.261208
 Notice: License.md -> SHA256 b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02
 
-CommunityToolkit.WinUI.Helpers 8.3.261203
+CommunityToolkit.WinUI.Helpers 8.3.261208
 Declared license (expression): MIT
 Authors: Microsoft.Toolkit
 (c) .NET Foundation and Contributors.  All rights reserved.
-https://www.nuget.org/packages/CommunityToolkit.WinUI.Helpers/8.3.261203
+https://www.nuget.org/packages/CommunityToolkit.WinUI.Helpers/8.3.261208
 Notice: License.md -> SHA256 b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02
 
-CommunityToolkit.WinUI.Triggers 8.3.261203
+CommunityToolkit.WinUI.Triggers 8.3.261208
 Declared license (expression): MIT
 Authors: Microsoft.Toolkit
 (c) .NET Foundation and Contributors.  All rights reserved.
-https://www.nuget.org/packages/CommunityToolkit.WinUI.Triggers/8.3.261203
+https://www.nuget.org/packages/CommunityToolkit.WinUI.Triggers/8.3.261208
 Notice: License.md -> SHA256 b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02
 
 Microsoft.Extensions.AmbientMetadata.Application 11.1.0
