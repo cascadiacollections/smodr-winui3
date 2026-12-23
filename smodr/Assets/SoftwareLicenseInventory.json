@@ -49,79 +49,79 @@
     },
     {
       "Id": "CommunityToolkit.WinUI.Controls.SettingsControls",
-      "Version": "8.3.261203",
-      "ContentHash": "c89MfBvBRw3mxjyYMADME4ksnoDWZjOx0lkXuPIlDzOKFTBVweqYvXFN3QnVhh5n1jLxT8Y6GGb1gUzL3OSzTQ==",
+      "Version": "8.3.261208",
+      "ContentHash": "FDFAjLbqEhTTkf6NRiqi+GJ19xhFh2LUdq1Fp78zRpMWU6Wj+JTnXo/WHJ/xQCf3N/K9jvVH7NsuIOrjxa3pPg==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft.Toolkit",
       "Copyright": "(c) .NET Foundation and Contributors.  All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Controls.SettingsControls/8.3.261203",
+      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Controls.SettingsControls/8.3.261208",
       "NoticeFiles": [
         {
           "File": "License.md",
           "Sha256": "b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02"
         }
       ],
-      "MetadataSha256": "1a47cf4c7b96c081ed1a882b24b167d059413aa13d94e640d6139600e80f9356"
+      "MetadataSha256": "8fb9d9bbb09cc9b3d88cd79d5cadd4fec4caf7e3637489f7858be771dba4e754"
     },
     {
       "Id": "CommunityToolkit.WinUI.Extensions",
-      "Version": "8.3.261203",
-      "ContentHash": "9Xtn0h72vvSYv1dZrAxPkiWLKci3gEaZJirZv9MvWW882FbhS0BbXk7H9tEfmoZZda+lGILUV55qaGiak/g00g==",
+      "Version": "8.3.261208",
+      "ContentHash": "MxTc3gluEZ5+FG1D5lnSNWSPzp+hjab21Spd8yWPZaU85CgbjkvU5HCqcTSKEH6haiMDLQsQX5JB/PadRJmvLQ==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft.Toolkit",
       "Copyright": "(c) .NET Foundation and Contributors.  All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Extensions/8.3.261203",
+      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Extensions/8.3.261208",
       "NoticeFiles": [
         {
           "File": "License.md",
           "Sha256": "b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02"
         }
       ],
-      "MetadataSha256": "8be2d5ce9f005736cc085e3f046fbafd20bfa4d12e3b2545cfe18ad27211084d"
+      "MetadataSha256": "a9cdcfb159b167e0615126cb36645420b36ac0ec3f75616f652f1c845f9e8163"
     },
     {
       "Id": "CommunityToolkit.WinUI.Helpers",
-      "Version": "8.3.261203",
-      "ContentHash": "VAhLAKlh1VUNR85XT+3Rc1mUuslc67VNkkp5pZnHkIbXSFIjMxW1YKfPdl4GvXw6p9H5wbsd3pVsMT0ZyQa2VA==",
+      "Version": "8.3.261208",
+      "ContentHash": "m7f7bhsoT/5k5Nksur+yp6r6zgg2Jj5HK8y1wCDd8ogKyNJsQIl/ZkDvDiWcfOymlJvbt1puNNCpB56toet/Og==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft.Toolkit",
       "Copyright": "(c) .NET Foundation and Contributors.  All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Helpers/8.3.261203",
+      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Helpers/8.3.261208",
       "NoticeFiles": [
         {
           "File": "License.md",
           "Sha256": "b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02"
         }
       ],
-      "MetadataSha256": "2b2582a1bf3098f18c81360fd8922f06aa694866d6cd7dc3eec31906342b01a5"
+      "MetadataSha256": "a52608cbf4524727543e072cdcbdcfaacd16561b8a16ee3ef6441a1f8af0e178"
     },
     {
       "Id": "CommunityToolkit.WinUI.Triggers",
-      "Version": "8.3.261203",
-      "ContentHash": "osjNd8kTy+HLTVEmGLS/bLVVI7rijtZA+ML53VlVEkiQ0c3unMlWu6iKMUq5MY8ZSnd3UXKaoQGWC5xviiYnJw==",
+      "Version": "8.3.261208",
+      "ContentHash": "om8eB9mQenxOBP1c6L98J4rgyLEhuH7YyG5UAqIugnqwrockMLWTlXs4OvfXLxKNc6POZce2i+LHWFxJarYWoA==",
       "Origin": "App lockfile (includes build-time dependencies)",
       "BuildOnly": false,
       "Authors": "Microsoft.Toolkit",
       "Copyright": "(c) .NET Foundation and Contributors.  All rights reserved.",
       "LicenseKind": "expression",
       "License": "MIT",
-      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Triggers/8.3.261203",
+      "PackageUrl": "https://www.nuget.org/packages/CommunityToolkit.WinUI.Triggers/8.3.261208",
       "NoticeFiles": [
         {
           "File": "License.md",
           "Sha256": "b4a70576e29fa84bc3704160688edfa6c27e93f1471e56130612bc8c6db5ee02"
         }
       ],
-      "MetadataSha256": "0a5d3351a8f13f0e83d3909389577cedaeb774ea708fa872685cb8110d64d8b5"
+      "MetadataSha256": "594b61f8f60585a12cb82635ac5441b17f0722be453cc93c2635aa1b39b6d891"
     },
     {
       "Id": "Microsoft.Extensions.AmbientMetadata.Application",
